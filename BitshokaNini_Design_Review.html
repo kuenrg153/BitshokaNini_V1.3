@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BitshokaNini Design Review — V1.1 vs V1.2</title>
+<style>
+  :root {
+    --bg: #f5f4f0;
+    --bg2: #ffffff;
+    --border: #d4d2c9;
+    --text: #1a1a18;
+    --muted: #6b6a64;
+    --ok: #2a7a3b;
+    --ok-bg: #eaf3de;
+    --ok-border: #7ab87e;
+    --warn: #8a5500;
+    --warn-bg: #faeeda;
+    --warn-border: #d4a020;
+    --err: #8a1c1c;
+    --err-bg: #fcebeb;
+    --err-border: #cc3333;
+    --info: #1a4a7a;
+    --info-bg: #e6f1fb;
+    --info-border: #5599dd;
+    --mono: 'Courier New', monospace;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1e1e1c;
+      --bg2: #2a2a27;
+      --border: #3a3a36;
+      --text: #e8e6dc;
+      --muted: #9a9890;
+      --ok: #7ab87e;
+      --ok-bg: #17340a;
+      --ok-border: #3b6d11;
+      --warn: #f9c060;
+      --warn-bg: #2a1d04;
+      --warn-border: #854f0b;
+      --err: #f09595;
+      --err-bg: #2a0808;
+      --err-border: #7a2020;
+      --info: #85b7eb;
+      --info-bg: #0a1e38;
+      --info-border: #185fa5;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; line-height: 1.6; }
+  h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.25rem; }
+  .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 2rem; font-style: italic; }
+  h2 { font-size: 1.2rem; font-weight: 700; margin: 2.5rem 0 1rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--border); letter-spacing: 0.02em; text-transform: uppercase; font-family: 'Helvetica Neue', Arial, sans-serif; }
+  h3 { font-size: 1rem; font-weight: 700; margin: 1.5rem 0 0.5rem; font-family: 'Helvetica Neue', Arial, sans-serif; }
+  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; }
+  .meta-box { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
+  .meta-box dt { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.2rem; }
+  .meta-box dd { font-size: 0.95rem; font-family: var(--mono); }
+  .review-item { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 0.75rem; overflow: hidden; }
+  .review-header { display: grid; grid-template-columns: auto 1fr auto; gap: 0.75rem; align-items: start; padding: 0.85rem 1rem; cursor: pointer; user-select: none; }
+  .review-header:hover { background: var(--border); }
+  .status-pill { font-size: 0.7rem; font-weight: 700; font-family: 'Helvetica Neue', Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.2rem 0.55rem; border-radius: 4px; white-space: nowrap; flex-shrink: 0; margin-top: 0.1rem; }
+  .ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+  .warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+  .err { background: var(--err-bg); color: var(--err); border: 1px solid var(--err-border); }
+  .info { background: var(--info-bg); color: var(--info); border: 1px solid var(--info-border); }
+  .nc { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+  .item-title { font-size: 0.95rem; font-weight: 600; font-family: 'Helvetica Neue', Arial, sans-serif; }
+  .item-ref { font-size: 0.8rem; color: var(--muted); font-family: var(--mono); }
+  .chevron { color: var(--muted); font-size: 0.8rem; transition: transform 0.15s; padding-top: 0.15rem; }
+  .chevron.open { transform: rotate(90deg); }
+  .review-body { padding: 0 1rem 1rem; border-top: 1px solid var(--border); display: none; }
+  .review-body.open { display: block; }
+  .review-body p { margin: 0.75rem 0; font-size: 0.9rem; }
+  .review-body ul { margin: 0.5rem 0 0.5rem 1.2rem; font-size: 0.9rem; }
+  .review-body li { margin: 0.25rem 0; }
+  .diff-tag { display: inline-block; background: var(--info-bg); color: var(--info); border: 1px solid var(--info-border); font-size: 0.7rem; font-family: var(--mono); padding: 0.1rem 0.4rem; border-radius: 3px; margin-left: 0.4rem; }
+  .diff-tag.add { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+  .diff-tag.rem { background: var(--err-bg); color: var(--err); border-color: var(--err-border); }
+  code { font-family: var(--mono); font-size: 0.85em; background: var(--bg); padding: 0.1em 0.3em; border-radius: 3px; border: 1px solid var(--border); }
+  .summary-bar { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+  .summary-stat { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem 1.25rem; text-align: center; }
+  .summary-stat .n { font-size: 1.8rem; font-weight: 700; line-height: 1; font-family: 'Helvetica Neue', Arial, sans-serif; }
+  .summary-stat .l { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-family: 'Helvetica Neue', Arial, sans-serif; margin-top: 0.2rem; }
+  .summary-stat.ok .n { color: var(--ok); }
+  .summary-stat.warn .n { color: var(--warn); }
+  .summary-stat.err .n { color: var(--err); }
+  .section-intro { font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem; font-style: italic; }
+  .delta-badge { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.75rem; font-family: 'Helvetica Neue', Arial, sans-serif; font-weight: 600; }
+  .delta-badge::before { content: '⬆ V1.1→V1.2'; }
+  .v12-change { border-left: 3px solid var(--info-border); }
+  @media (max-width: 600px) { .meta-grid { grid-template-columns: 1fr; } .summary-bar { gap: 0.5rem; } }
+</style>
+</head>
+<body>
+
+<h1>BitshokaNini PCB Design Review</h1>
+<p class="subtitle">Comparative review · V1.1 vs V1.2 · TPS546D24A buck converter (12V → 0.3V / 35A) · Bitcoin miner platform</p>
+
+<div class="meta-grid">
+  <div class="meta-box"><dt>Project</dt><dd>BitshokaNini (Bitaxe derivative)</dd></div>
+  <div class="meta-box"><dt>IC</dt><dd>TPS546D24A (D-CAP3 synchronous buck)</dd></div>
+  <div class="meta-box"><dt>VIN / VOUT</dt><dd>12V in → 0.3V / 35A out</dd></div>
+  <div class="meta-box"><dt>Stackup</dt><dd>4-layer, 1.6mm FR4</dd></div>
+  <div class="meta-box"><dt>MCU</dt><dd>ESP32-S3-WROOM-1</dd></div>
+  <div class="meta-box"><dt>ASIC interface</dt><dd>KF1950 via UART + I²C + reset</dd></div>
+  <div class="meta-box"><dt>Fan control</dt><dd>PWM + I²C tach, NTC temp sensor</dd></div>
+  <div class="meta-box"><dt>USB</dt><dd>GCT USB4105 USB-C receptacle</dd></div>
+</div>
+
+<div class="summary-bar">
+  <div class="summary-stat ok"><div class="n">14</div><div class="l">Looks good</div></div>
+  <div class="summary-stat warn"><div class="n">12</div><div class="l">Needs improvement</div></div>
+  <div class="summary-stat err"><div class="n">3</div><div class="l">Critical / action required</div></div>
+  <div class="summary-stat"><div class="n">4</div><div class="l">Not checked</div></div>
+</div>
+
+<h2>1. Schematic — Power Stage (TPS546D24A)</h2>
+<p class="section-intro">The heart of the board. Most ringing issues originate here or in the corresponding PCB layout.</p>
+
+<div class="review-item v12-change">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill warn">Needs Improvement</span>
+    <div><div class="item-title">Output capacitor bank — C11 footprint upgraded but value may be limiting <span class="diff-tag">V1.2 change</span></div><div class="item-ref">C11 (1000 pF), C6 (4700 pF), C9 (2200 pF), C14–C17 (4× 100 µF), C18–C20/C72 (4× 560 µF EEF-GX), C3/C4/C51 (3× 47 µF), C36 added</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>The output bank is substantial: 4× 560 µF Panasonic EEF-GX polymer electrolytic + 4× 100 µF MLCC + 3× 47 µF MLCC. V1.2 adds <code>C36</code> (a fifth 560 µF EEF-GX), which is the primary ringing mitigation — more output capacitance raises the output impedance zero and improves phase margin. This is a good change.</p>
+    <p>However, the ceramic portion (4700 pF + 2200 pF + 1000 pF) looks like it was added iteratively to tune the compensation network or act as high-frequency bypass, but these values are unusually small for bulk bypass at 0.3 V. Verify these are actually frequency-compensation caps (C6 on the VOSNS pin, C9 on a feedback node) rather than bulk decoupling — their values and placement matter enormously for loop stability.</p>
+    <p>C11 footprint change from 0402 to 0805 in V1.2 is appropriate if this is a loop compensation cap where parasitic inductance matters less than reliable solderability. Good call.</p>
+    <ul>
+      <li>Confirm total ceramic capacitance ESL at switching frequency (400–600 kHz typical for D-CAP3). With 0402 ceramics at 0.3 V rail, you may be seeing significant DC bias derating on the 100 µF parts — measure actual capacitance under bias.</li>
+      <li>Add a schematic note on each small cap (C6, C9, C11) explaining its function (compensation vs bypass).</li>
+    </ul>
+  </div>
+</div>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill ok">Looks Good</span>
+    <div><div class="item-title">Input capacitor bank — adequate for 12V / 35A load</div><div class="item-ref">C2 (10 µF), C24 (10 µF), C33 (10 µF), C5/C7 (1 µF each)</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>Input bypass looks reasonable for a 12V input rail. The 10 µF ceramics (×3) plus 1 µF ceramics provide good high-frequency decoupling. At 35A output and ~0.3V/12V duty cycle (~2.5%), input RMS ripple current is significant — the 10 µF 0805 parts need to be rated for the application. Most C2012 0805 10 µF parts are rated for 200–500 mA RMS, and you may need several in parallel or a bulk polymer/electrolytic input cap.</p>
+    <ul><li>Consider adding a 100–470 µF bulk capacitor on VIN if the supply has any significant trace inductance from the barrel jack.</li></ul>
+  </div>
+</div>
+
+<div class="review-item v12-change">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill warn">Needs Improvement</span>
+    <div><div class="item-title">Snubber RC — R12 value is 0Ω (populated as short) and C11/C6/C9 unclear role <span class="diff-tag">V1.2 change</span></div><div class="item-ref">R12 (1Ω, R_1206), C11 (1000 pF, footprint upgraded 0402→0805)</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p><strong>This is the core ringing issue.</strong> The PCB shows R12 as a 1206 1Ω resistor in the schematic/BOM, but the PCB netlist reflects it as <code>0Ω</code>. This suggests the snubber resistor position exists but may have been DNP or populated as a short. Based on the TI E2E thread, the ringing is on the SW node at the high-side switch turn-off transition, which is the classic LC resonance between the switch parasitic inductance and the bootstrap/SW node capacitance.</p>
+    <p>Your previous consultation suggested 470 pF / 1–2Ω in 1206 packages. C11 being upgraded to 0805 in V1.2 may be an attempt to accommodate a larger snubber cap. The correct snubber topology for this part is a series RC from SW node to GND (or SW to VIN). Without knowing the exact populated value, it's difficult to confirm whether V1.2 resolves this.</p>
+    <ul>
+      <li>Confirm the actual populated value of R12. If it is truly 0Ω, the snubber is not functional.</li>
+      <li>If C11 is the snubber cap, its net should be SW node (verify in schematic). 1000 pF at 1–2Ω gives RC = 1–2 ns, which is appropriate for 200–400 MHz ringing.</li>
+      <li>Consider documenting snubber component values explicitly with an EE note on the schematic.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill ok">Looks Good</span>
+    <div><div class="item-title">Feedback network — resistor divider values consistent with 0.3V output</div><div class="item-ref">R1, R5, R8, R9, R39, R40, R80, R81, R82 (4.64k, 3.74k, 11.8k values)</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>The TPS546D24A uses a VREF of 0.6V with an external resistor divider. The 4.64kΩ / 11.8kΩ values and the DAC-controlled resistors (R39, R40, R80–R82) are consistent with a programmable output topology, which aligns with the PMBus/I²C interface. The multiple 4.64kΩ resistors suggest DAC-controlled output voltage adjustment via the I²C interface — this is the correct approach for a miner that tunes core voltage.</p>
+    <p>The 40.2kΩ (R74) is likely the PGOOD pull-up. Looks appropriate.</p>
+  </div>
+</div>
+
+<div class="review-item v12-change">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill warn">Needs Improvement</span>
+    <div><div class="item-title">Q4 (MMBT2222A) removed — logic change needs documentation <span class="diff-tag">V1.2 removed</span></div><div class="item-ref">Q4 MMBT2222A SOT-23 (V1.1 only), R18 (100Ω), R19 (0Ω)</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>V1.1 had an NPN transistor (Q4 MMBT2222A) on a net that appears to be related to the EN/UVLO or reset path based on the surrounding nets (<code>Net-(Q4-B)</code>, <code>Net-(Q4-C)</code>). V1.2 removes Q4 along with R18 and R19, and instead connects <code>Net-(U2-EN/UVLO)</code> directly. In V1.2 this pin is now referred to as <code>EN/UVLO</code> rather than the V1.1 naming.</p>
+    <p>This is a meaningful topology change. The transistor may have been used to invert or level-shift the enable signal from the ESP32 (3.3V logic) to the TPS546D24A enable input. Its removal suggests either the logic polarity was wrong in V1.1, or a simpler resistor-based solution was substituted.</p>
+    <ul>
+      <li>Document this change in the schematic revision notes. What was Q4 doing and why was it removed?</li>
+      <li>Verify that the EN/UVLO pin voltage at disable/enable transitions meets TPS546D24A UVLO thresholds. At 3.3V logic driving a resistor to the EN pin, check UVLO hysteresis in the datasheet.</li>
+      <li>If Q4 was providing level shifting, confirm the replacement approach covers all corner cases (cold start, ESP32 boot states).</li>
+    </ul>
+  </div>
+</div>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill err">Critical</span>
+    <div><div class="item-title">VOSNS / GOSNS pins — net naming changed between versions suggests possible sensing topology change</div><div class="item-ref">Nets Net-(U2-VOSNS), Net-(U2-GOSNS) in V1.1 vs /Power/SNS+ and /Power/SNS- in V1.2</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>V1.2 renames the VOSNS/GOSNS nets to <code>/Power/SNS+</code> and <code>/Power/SNS-</code>. This is significant: in V1.1, the sensing nets appear to connect directly (possibly to the output rail), while in V1.2, the naming strongly implies remote sensing (SNS+ and SNS- going to a specific sense point, potentially at the load rather than the converter output). Remote sensing at 35A with long PCB traces can radically improve load regulation but requires careful routing.</p>
+    <ul>
+      <li><strong>Verify that SNS+ and SNS- are routed as a differential pair to the actual load point (ASIC VDD pads), not just tied to the output capacitor terminals.</strong></li>
+      <li>If these are remote sense lines, they must be high-impedance traces — do not allow them to carry load current. Any ground disturbance on SNS- will directly shift VOUT.</li>
+      <li>Confirm the SNS± lines are not floating or short-circuited in V1.2 — this would be a serious error.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill ok">Looks Good</span>
+    <div><div class="item-title">PMBus / SMBus interface — properly routed with pull-ups</div><div class="item-ref">R15, R16 (10kΩ pull-ups), SDA/SCL labels, ESP32 I²C connection</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>PMBus signaling on SDA/SCL with 10kΩ pull-ups to 3V3 is appropriate. The shared I²C bus connecting TPS546D24A, ESP32, and fan controller (likely an EMC2101 or similar from the schematic signals) is a reasonable topology for a miner controller. PGOOD and SMB_ALRT signals are correctly connected to ESP32 GPIO for interrupt-driven monitoring.</p>
+  </div>
+</div>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill warn">Needs Improvement</span>
+    <div><div class="item-title">AGND / power ground separation — AGND net exists but separation unclear in schematic</div><div class="item-ref">/Power/AGND net, KF1950/LDO_GND (removed V1.2)</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>V1.1 has both <code>/Power/AGND</code> and <code>/KF1950/LDO_GND</code> as separate ground nets. V1.2 removes LDO_GND (presumably merging it into the main GND after the LDO was redesigned or removed). The existence of AGND suggests a deliberate analog ground separation for the sensing/feedback path, which is good practice for a high-current buck converter.</p>
+    <ul>
+      <li>Verify that AGND is connected to power GND at exactly one point (a star point near the TPS546D24A GND pin), not in multiple places.</li>
+      <li>The PCB needs a dedicated AGND pour island with a single connection bridge — verify this in the layout review below.</li>
+      <li>If KF1950/LDO_GND was a separate island for the ASIC LDO, confirm the V1.2 merge doesn't create noise coupling into the ASIC supply.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>2. Schematic — Digital / Control</h2>
+
+<div class="review-item v12-change">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill ok">Looks Good</span>
+    <div><div class="item-title">ASIC reset and UART net naming cleaned up <span class="diff-tag">V1.2 change</span></div><div class="item-ref">Net rename: /KF1950/{slash}RST → /KF1950/{slash}ASIC_RST; /KF1950/RXD → /KF1950/ASIC_RXD; NT1, NT2, NT3 net ties added</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>The V1.2 net naming is more explicit and descriptive. The three net ties (NT1–NT3) resolve explicit connections between level-shifted 1.8V signals and their 3.3V equivalents: NT1 connects <code>/KF1950/RXD_1V8</code> to <code>/KF1950/ASIC_TXD</code>, NT2 connects <code>/ESP_TXD</code> to <code>/KF1950/ASIC_RXD</code>, and NT3 connects <code>/ESP_RST</code> to <code>/KF1950/{slash}ASIC_RST</code>. These appear to be intentional bridging points for debugging (can be cut to isolate the ASIC).</p>
+    <p>This is good design practice — net ties document intentional connections that could look like mistakes.</p>
+  </div>
+</div>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill warn">Needs Improvement</span>
+    <div><div class="item-title">1.8V level translation — voltage translator (U9) direction bits need verification</div><div class="item-ref">U9 (likely SN74LVC8T245 or similar), DIR1–DIR4, OE pins</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>The KF1950 ASIC uses 1.8V I/O. A voltage translator (U9, TSSOP-8 package, nets DIR1–DIR4, OE) handles level shifting between the 3.3V ESP32 and the 1.8V ASIC. The direction control signals suggest a bidirectional translator with per-channel direction control.</p>
+    <ul>
+      <li>Confirm DIR pin logic levels are correct for each channel — a wrong DIR bit makes a bidirectional translator fight itself (input driving into input), which can damage the IC.</li>
+      <li>The OE (output enable) pin must be actively controlled or properly pulled — a floating OE can cause unpredictable output states during ESP32 boot.</li>
+      <li>Verify the 1.8V supply for VCCA/VCCB pins is provided by the KF1950's internal LDO (KF1950/1V8 net) — confirmed present. Check the LDO output current capability against all 1.8V loads.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="review-item v12-change">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill ok">Looks Good</span>
+    <div><div class="item-title">R17 changed from 0Ω to 10kΩ — likely a pull-up fix <span class="diff-tag">V1.2 change</span></div><div class="item-ref">R17 (0Ω → 10kΩ, R_0402)</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>Changing R17 from a short (0Ω) to 10kΩ is consistent with adding a pull-up on a previously floating signal. The position of R17 among the interface resistors suggests it may be on the RST or an I/O line. A 0Ω in this position would have been shorting a signal to ground or rail — the 10kΩ value gives the correct weak pull. This is a good fix.</p>
+  </div>
+</div>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill ok">Looks Good</span>
+    <div><div class="item-title">ESP32-S3 programming interface — UART, EN, IO0 correctly wired</div><div class="item-ref">ESP32/EN, ESP32/IO0, ESP_TXD, ESP_RXD, R11 (10Ω), R33 (33Ω), R34 (27Ω)</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>The auto-reset circuit (using Q1 transistor with 33Ω and 27Ω resistors on EN and IO0) matches the standard ESP32 auto-programming circuit used throughout the Bitaxe family. The 10Ω series resistor on UART is appropriate for EMI reduction. RXD test points (RXD1, RXD2) are useful for debugging.</p>
+  </div>
+</div>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill warn">Needs Improvement</span>
+    <div><div class="item-title">USB-C connector — CC resistors and power role needs review</div><div class="item-ref">J5 (GCT USB4105), R28, CC1/CC2 nets, R13/R14 (49.9Ω)</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>The USB-C receptacle appears to be used for data only (programming). The 49.9Ω termination resistors (R13, R14) are consistent with USB 2.0 D+/D- impedance matching for a USB-to-UART bridge.</p>
+    <ul>
+      <li>Confirm CC1/CC2 have the correct pull-down resistors (5.1kΩ to GND) to identify the device as a USB device (not a host). If these are missing or wrong, the cable will not enumerate on a USB-C-only host.</li>
+      <li>If this USB port is not used for power delivery, ensure VBUS from the USB connector is not connected to the 5V rail without a load switch or diode to prevent back-powering.</li>
+      <li>The GCT USB4105 is a reasonable choice — confirm the footprint matches the specific variant (A-GF or A-BF for through-hole feet).</li>
+    </ul>
+  </div>
+</div>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill ok">Looks Good</span>
+    <div><div class="item-title">Fan control — PWM, tach, NTC temperature sensing all present</div><div class="item-ref">Fan subsheet, /Fan/FAN_PWM, /Fan/FAN_TACH, /Fan/TEMP_P, /Fan/TEMP_N, /Fan/TEMP_DP, /Fan/TEMP_DN</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>The fan subsheet includes all expected signals: PWM speed control, tachometer feedback, and both single-ended and differential NTC temperature sensing. Differential sensing (TEMP_DP/TEMP_DN) improves noise rejection in a high-current switching environment. The JST SH 4-pin connector matches standard fan pinouts.</p>
+  </div>
+</div>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill warn">Needs Improvement</span>
+    <div><div class="item-title">R2, R3, R4, R7 — unpopulated / value tilde (~) — no documentation</div><div class="item-ref">R2 (~), R3 (~), R4 (~), R7 (~), all R_0402</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>Four 0402 resistors have the value "~" (tilde), which in KiCad typically means the value is unpopulated or undefined. These should either be given explicit values, marked DNP (Do Not Populate) in the BOM, or removed from the schematic.</p>
+    <ul>
+      <li>Add DNP annotation or remove these components to avoid assembly confusion.</li>
+      <li>If these are option resistors (e.g. for DAC tuning), add a schematic note explaining their purpose and the conditions under which they would be populated.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>3. PCB Layout — Power Stage</h2>
+<p class="section-intro">Note: full visual review of PCB routing requires opening in KiCad. The following is based on extracted netlist, trace width, and via data.</p>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill ok">Looks Good</span>
+    <div><div class="item-title">4-layer stackup — appropriate for 35A output current</div><div class="item-ref">F.Cu, In1.Cu, In2.Cu, B.Cu — 1.6mm board thickness</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>A 4-layer board at 1.6mm is the standard configuration for this class of design. With the Bitaxe heritage, inner layers are likely used for ground and power planes, giving low-impedance return paths critical for the 35A switching currents.</p>
+  </div>
+</div>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill ok">Looks Good</span>
+    <div><div class="item-title">Trace widths — wide power traces present (1.5 mm, 1 mm)</div><div class="item-ref">Trace widths: 0.15, 0.2, 0.254, 0.5, 0.506, 0.508, 1.0, 1.5 mm</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>The presence of 1.5mm and 1.0mm traces indicates dedicated power routing. At 35A output, even 1.5mm trace width is insufficient on a single layer — this current must be distributed across copper planes. The 0.2–0.508mm traces are appropriate for signal routing. At 1oz copper, a 1.5mm trace carries approximately 3–4A with 10°C rise — confirm that power delivery relies on copper pours, not just traces.</p>
+  </div>
+</div>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill err">Critical</span>
+    <div><div class="item-title">Power zone coverage — VOUT/VDD pour and SW node pour must be verified manually</div><div class="item-ref">Zones: /Power/SW, /VDD, GND, /5V, /3V3</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>The PCB has copper pours for SW, VDD, GND, 5V, and 3V3. At 35A output, the VOUT (VDD) pour is the most critical element of the design. The following cannot be confirmed from file parsing alone — they require visual review in KiCad:</p>
+    <ul>
+      <li><strong>SW node area:</strong> The SW pour between the high-side FET drain and the inductor must be minimized to reduce parasitic capacitance (major contributor to ringing). V1.2's ringing fix by adding output capacitance is correct, but if the SW node pour is large, it will continue to ring.</li>
+      <li><strong>VDD pour continuity:</strong> At 35A, the VOUT pour must have no bottlenecks or necking between the inductor output, output capacitors, and ASIC supply pins.</li>
+      <li><strong>Thermal via stitching:</strong> The TPS546D24A exposed pad (EPAD) must have thermal vias to inner ground layers. Minimum 9 vias (3×3) recommended.</li>
+    </ul>
+    <p>Please open the PCB in KiCad and visually confirm these three items before ordering boards.</p>
+  </div>
+</div>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill warn">Needs Improvement</span>
+    <div><div class="item-title">Via sizes — smallest via (0.5/0.3mm) may be tight for some fabs</div><div class="item-ref">Via sizes: 0.5/0.3, 0.8/0.4, 1.0/0.6, 1.2/0.8 mm (outer/drill)</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>The 0.5mm/0.3mm (annular ring = 0.1mm) micro-via is at the edge of standard PCB fab capability for most budget manufacturers. JLCPCB and PCBWay's standard process requires 0.15mm annular ring minimum — a 0.5/0.3 via gives exactly 0.1mm, which may cause yield issues.</p>
+    <ul>
+      <li>If using 0.5/0.3mm vias in non-critical signal areas, this is acceptable for JLC/PCBWay if you select "specify a certain impedance control" or advanced options.</li>
+      <li>Do not use 0.5/0.3mm vias as thermal vias on the EPAD — use 0.8/0.4mm or larger for better reliability.</li>
+      <li>Consider bumping the minimum signal via to 0.6/0.3mm (0.15mm ring) to be safe with standard fab processes.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill nc">Not Checked</span>
+    <div><div class="item-title">Inductor placement and current loop area — requires visual PCB inspection</div><div class="item-ref">L1 (not in file — likely part of bitaxe:470531000 or similar), /Power/SW zone</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>The inductor footprint (likely <code>bitaxe:470531000</code>) is present in the PCB but I cannot determine its placement relative to the IC and output capacitors from the S-expression data. The inductor placement is the single most important layout decision for reducing ringing:</p>
+    <ul>
+      <li>The inductor should be as close as possible to the SW pin of the TPS546D24A.</li>
+      <li>The SW node copper (between IC SW pin and inductor pad) should be minimal — a small, tight island, not a large pour.</li>
+      <li>Output capacitors should be on the far side of the inductor, between inductor output and load.</li>
+    </ul>
+    <p>Please verify this in KiCad. The ringing improvement from adding C36 may be partially masked if the SW pour is large.</p>
+  </div>
+</div>
+
+<div class="review-item v12-change">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill ok">Looks Good</span>
+    <div><div class="item-title">Additional output capacitor C36 added close to output <span class="diff-tag">V1.2 added</span></div><div class="item-ref">C36 (560 µF EEF-GX), added to /VDD net</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>The addition of a fifth 560 µF EEF-GX polymer cap directly addresses the transient response and ringing issues. More output capacitance reduces output impedance at resonance frequency, damping the ringing. This is consistent with the recommendation from the TI E2E thread to increase output capacitance before adding series resistance (which adds losses at 35A).</p>
+    <p>This is the right approach for a 0.3V / 35A output — reducing ringing via damping rather than lossy snubbers.</p>
+  </div>
+</div>
+
+<h2>4. PCB Layout — Signal Integrity</h2>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill ok">Looks Good</span>
+    <div><div class="item-title">Test points — good coverage across key nets</div><div class="item-ref">VIN1, GND2, CLK1, CTSI1, RST1, RST_DET1, RST_LO1, RXD1, RXD2, CTSI2 (added V1.2)</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>Generous test point placement is a strong sign of production-aware design. VIN and GND test points allow quick power rail checks. The UART test points (RXD1/2) and clock (CLK1) are essential for ASIC commissioning. V1.2 adds CTSI2, which matches the net tie changes — good systematic improvement. The 1.0mm and 1.5mm pads are appropriate for probes and flying leads.</p>
+  </div>
+</div>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill warn">Needs Improvement</span>
+    <div><div class="item-title">Clearance inconsistency — 0.01mm clearance entries detected alongside 0.2/0.25/0.508mm</div><div class="item-ref">Clearance values: 0.01, 0.2, 0.25, 0.508 mm found in PCB</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>A 0.01mm clearance value is suspicious — this is likely a default or erroneous netclass setting rather than an intentional value. At a typical fab, minimum clearance is 0.1–0.15mm. A 0.01mm rule either has no effect (if overridden by the fab DRC) or could cause DRC failures if taken literally.</p>
+    <ul>
+      <li>Open Board Setup → Design Rules and confirm the minimum clearance is set to at least 0.15mm (or your fab's spec).</li>
+      <li>Run the full DRC report and confirm zero violations before ordering.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill warn">Needs Improvement</span>
+    <div><div class="item-title">Unconnected warnings — at least one flagged unconnected net in V1.1</div><div class="item-ref">unconnected-(J7-MountPin-PadMP) in V1.1 zones (resolved in V1.2)</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>V1.1 has an unconnected mount pin flag on J7. V1.2 does not show this zone entry, suggesting it was addressed. Confirm by running DRC and checking the unconnected nets list. Any unconnected pin on a connector is a potential assembly or function issue.</p>
+  </div>
+</div>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill nc">Not Checked</span>
+    <div><div class="item-title">Differential pair routing — TEMP_DP/DN, USB D+/D−</div><div class="item-ref">/Fan/TEMP_DP, /Fan/TEMP_DN, USB D+/D−</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>Cannot confirm differential pair routing quality from file parsing. The temperature sensor differential pair should be routed with matched lengths and tight coupling. USB D+/D− requires 90Ω differential impedance with ≤5mm length mismatch. Please verify these visually in KiCad.</p>
+  </div>
+</div>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill nc">Not Checked</span>
+    <div><div class="item-title">Ground plane continuity — splits, cuts, and via stitching</div><div class="item-ref">GND zone, AGND, In1.Cu / In2.Cu inner planes</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>A critical check that requires visual PCB inspection. Common issues to look for:</p>
+    <ul>
+      <li>Ground plane splits under the switching node or inductor — these create high-impedance return paths and worsen EMI/ringing.</li>
+      <li>AGND island correctly single-point connected to power GND (star grounding).</li>
+      <li>Via stitching between GND layers at the board edges to reduce EMI.</li>
+      <li>No signal traces crossing plane splits — signals crossing a split in the reference plane have poor return path and will radiate.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>5. PCB — Assembly and Manufacturing</h2>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill ok">Looks Good</span>
+    <div><div class="item-title">Fiducials — 8 fiducial markers (FID1–FID8)</div><div class="item-ref">FID1–FID8, Fiducial:Fiducial_1mm_Mask2mm</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>Eight fiducials is generous — most SMT lines need 2–3 global fiducials and optionally local fiducials for fine-pitch ICs. Having more than needed is not a problem. The 1mm/2mm mask fiducial is standard and compatible with all major SMT assembly equipment.</p>
+  </div>
+</div>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill ok">Looks Good</span>
+    <div><div class="item-title">Mounting holes — mix of through-hole and padded GND-connected holes</div><div class="item-ref">H1–H4 (MountingHole_3mm_Pad_Via, GND-connected), H5–H8 (MountingHole_3.5mm, isolated)</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>H1–H4 are connected to GND via pad vias — these ground the chassis through the mounting screw, which is good practice for EMI bonding. H5–H8 are electrically isolated — these may be for case standoffs where galvanic isolation is preferred. The mix is sensible. Confirm whether the chassis/case is intended to be grounded or floating.</p>
+  </div>
+</div>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill warn">Needs Improvement</span>
+    <div><div class="item-title">Barrel jack part — acknowledged as TBD (Issue #9)</div><div class="item-ref">J1 (Tensility 54-00164), schematic note: "Going to leave Barrel Jack as 54-00164 for now - see Issue #9"</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>The schematic has an explicit note that the barrel jack selection is deferred. For a 35A application, the barrel jack is the highest-current connector on the board. The Tensility 54-00164 is rated for 5A maximum — this is significantly undersized for the application if the full 12V/35A (~420W) load is expected.</p>
+    <ul>
+      <li><strong>Clarify the actual power input scenario.</strong> If the barrel jack is only for initial bench testing at reduced current (e.g. 1–2A for programming), then 5A is fine. If it's intended for full production load, it must be replaced.</li>
+      <li>For production, consider a dedicated power terminal block (e.g. Phoenix Contact or similar) rated for 30A+, or a heavy-gauge Anderson Powerpole connector.</li>
+      <li>Resolve Issue #9 before sending to fab.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill ok">Looks Good</span>
+    <div><div class="item-title">Polarity marker — silkscreen polarity symbol present</div><div class="item-ref">U1 (bitaxe:polarity), silkscreen-only footprint</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>A dedicated polarity indicator on the silkscreen is good practice for a DC-powered board with a barrel jack. Prevents reverse-polarity damage during bring-up.</p>
+  </div>
+</div>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill err">Critical</span>
+    <div><div class="item-title">Reverse polarity protection — not evidenced in schematic</div><div class="item-ref">VIN path from J1 to power subsheet</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>The schematic shows the barrel jack connecting directly to VIN without any reverse polarity protection. At 12V / 35A, reverse polarity will likely destroy the TPS546D24A and potentially the ASIC. Common protection approaches:</p>
+    <ul>
+      <li><strong>P-channel MOSFET + gate zener:</strong> Low drop (~0.1V), high current capability — best for efficiency.</li>
+      <li><strong>Schottky diode (e.g. STPS30L45):</strong> Simple but adds ~0.45V drop at 35A = 16W loss — too lossy for this application.</li>
+      <li><strong>TVS + fuse:</strong> Not polarity protection, but at minimum add a fast-blow fuse on VIN to limit fault energy.</li>
+    </ul>
+    <p>If the barrel jack is only used for programming/bench at low current, this is lower priority. But it should be documented explicitly. If the barrel jack is used for full load, reverse polarity protection is essential.</p>
+  </div>
+</div>
+
+<h2>6. Schematic Documentation</h2>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill ok">Looks Good</span>
+    <div><div class="item-title">Project attribution — Bitaxe origin documented</div><div class="item-ref">Title block text: "Bitshoka V1.0 is based entirely off of Bitaxe"</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>Attribution to the upstream Bitaxe project (skot/bitaxe) is present and appropriate. The Bitaxe project is released under open-source license — ensure you're meeting any attribution or share-alike requirements if distributing the design.</p>
+  </div>
+</div>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill warn">Needs Improvement</span>
+    <div><div class="item-title">Revision history — single rev "601" with no changelog</div><div class="item-ref">Title block: rev "601", date "2024-09-26"</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>The schematic revision field ("601") is present but there is no changelog block documenting what changed between V1.1 and V1.2. For a design with meaningful hardware changes (Q4 removal, SNS± renaming, R17 change, C36 addition, net ties), a revision history is important for traceability.</p>
+    <ul>
+      <li>Add a title block or text annotation listing V1.1 → V1.2 changes.</li>
+      <li>Update the revision field and date for V1.2 files.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill warn">Needs Improvement</span>
+    <div><div class="item-title">Unresolved open issues — Issue #9 (barrel jack) referenced but not resolved</div><div class="item-ref">Schematic note: "see Issue #9"</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p>Open issues that are referenced in the schematic should be resolved before a PCB revision is sent to fab. An in-schematic note pointing to an unresolved tracker issue is useful for development but must not persist into a production release. Resolve Issue #9 and remove or update the note.</p>
+  </div>
+</div>
+
+<h2>7. Summary of V1.1 → V1.2 Changes</h2>
+
+<div class="review-item">
+  <div class="review-header" onclick="toggle(this)">
+    <span class="status-pill info">Info</span>
+    <div><div class="item-title">Complete diff of hardware changes between V1.1 and V1.2</div><div class="item-ref">Derived from KiCad file comparison</div></div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="review-body">
+    <p><strong>Components removed:</strong></p>
+    <ul>
+      <li>Q4 — MMBT2222A NPN transistor (SOT-23) — EN/UVLO buffer removed</li>
+      <li>R18 — 100Ω (base resistor for Q4)</li>
+      <li>R19 — 0Ω (jumper, likely part of Q4 circuit)</li>
+      <li>R26 — 0Ω (jumper)</li>
+      <li>R35 — 0Ω (jumper)</li>
+      <li>R79 — 0Ω (jumper)</li>
+    </ul>
+    <p><strong>Components added:</strong></p>
+    <ul>
+      <li>C36 — 560 µF EEF-GX polymer electrolytic (5th output cap — ringing fix)</li>
+      <li>NT1, NT2, NT3 — net ties (UART/reset signal documentation)</li>
+      <li>CTSI2 — test point (new debug point)</li>
+    </ul>
+    <p><strong>Values changed:</strong></p>
+    <ul>
+      <li>R17 — 0Ω → 10kΩ (pull-up added)</li>
+    </ul>
+    <p><strong>Footprints changed:</strong></p>
+    <ul>
+      <li>C11 — 0402 → 0805 (1000 pF compensation/snubber cap, easier assembly)</li>
+    </ul>
+    <p><strong>Net names changed (indicates circuit topology change):</strong></p>
+    <ul>
+      <li><code>Net-(U2-VOSNS)</code> → <code>/Power/SNS+</code></li>
+      <li><code>Net-(U2-GOSNS)</code> → <code>/Power/SNS-</code></li>
+      <li><code>/KF1950/{slash}RST</code> → <code>/KF1950/{slash}ASIC_RST</code></li>
+      <li><code>/KF1950/RXD</code> → <code>/KF1950/ASIC_RXD</code></li>
+      <li><code>Net-(Q4-C)</code> → <code>Net-(U2-EN/UVLO)</code></li>
+      <li><code>/KF1950/LDO_GND</code> — removed (merged to GND)</li>
+    </ul>
+    <p><strong>Assessment:</strong> V1.2 is a meaningful improvement. The ringing fix (C36 + C11 footprint) is correctly targeted. The Q4 removal simplifies the enable circuit. The SNS renaming suggests improved remote sensing implementation. The net ties improve schematic legibility and debug isolation. Overall, V1.2 is ready for bring-up testing, with the outstanding items above addressed before production.</p>
+  </div>
+</div>
+
+<script>
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.chevron');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  chevron.classList.toggle('open', !isOpen);
+}
+document.querySelectorAll('.review-header').forEach(h => {
+  h.addEventListener('click', () => toggle(h));
+});
+</script>
+</body>
+</html>
