@@ -61,6 +61,11 @@
           "width": 0.0
         },
         {
+          "gap": 0.18,
+          "via_gap": 0.4,
+          "width": 0.23
+        },
+        {
           "gap": 0.3,
           "via_gap": 0.5,
           "width": 0.3
@@ -76,31 +81,11 @@
           ""
         ],
         [
-          "shorting_items|117348000|105619759|aa5a2173-4c63-433a-a386-34e37f0ab66b|bb645abb-34f4-42bb-8df1-ad24b09b1b84",
-          ""
-        ],
-        [
           "shorting_items|90654500|77715000|41fbe839-69bb-43d8-ad58-793c67feea75|8d046e13-7e2d-4ff0-9559-2cfcd77fe3ee",
           ""
         ],
         [
           "shorting_items|90724500|77715000|185b5380-0929-49b1-8a95-d46cd9195d86|41fbe839-69bb-43d8-ad58-793c67feea75",
-          ""
-        ],
-        [
-          "shorting_items|93472000|81788000|20a6439a-8bc4-416b-9526-a4822117746b|78b1e699-5e79-4bdd-b0cf-eac02cdc8bd2",
-          ""
-        ],
-        [
-          "shorting_items|93472000|81788000|20a6439a-8bc4-416b-9526-a4822117746b|ccdfdf5f-0b50-4042-832d-8db6c1b1d9fc",
-          ""
-        ],
-        [
-          "shorting_items|93472000|82804000|20a6439a-8bc4-416b-9526-a4822117746b|50e2dcf1-6eaf-4bcc-86c2-6df16d0fd49b",
-          "This short will be cut when necessary."
-        ],
-        [
-          "shorting_items|93472000|82804000|20a6439a-8bc4-416b-9526-a4822117746b|7f30005c-84da-47f1-aeeb-0d5c3289740d",
           ""
         ],
         [
@@ -196,7 +181,7 @@
         "allow_blind_buried_vias": false,
         "allow_microvias": false,
         "max_error": 0.005,
-        "min_clearance": 0.0,
+        "min_clearance": 0.16,
         "min_connection": 0.0,
         "min_copper_edge_clearance": 0.0,
         "min_groove_width": 0.0,
@@ -209,7 +194,7 @@
         "min_text_height": 0.5,
         "min_text_thickness": 0.08,
         "min_through_hole_diameter": 0.3,
-        "min_track_width": 0.15,
+        "min_track_width": 0.16,
         "min_via_annular_width": 0.05,
         "min_via_diameter": 0.4,
         "solder_mask_clearance": 0.0,

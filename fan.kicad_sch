@@ -2816,7 +2816,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CL05A104KO5NNNC"
+		(property "PARTNO" "CC0402KRX7R6BB104"
 			(at 229.87 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -2920,7 +2920,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CL05A104KO5NNNC"
+		(property "PARTNO" "CC0402KRX7R6BB104"
 			(at 151.13 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -3130,7 +3130,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "PARTNO" "CL05B471KB5NNNC"
+		(property "PARTNO" "CC0402KRX7R9BB471"
 			(at 144.78 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -3233,7 +3233,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CL32A476KOJNNNE"
+		(property "PARTNO" "CC1210KKX5R6BB476"
 			(at 144.78 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -3269,7 +3269,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "57568583-a4f0-4504-b4c3-4e03020c351f")
 		(property "Reference" "J7"
@@ -3327,7 +3327,7 @@
 				)
 			)
 		)
-		(property "PARTNO" ""
+		(property "PARTNO" "BM04B-SRSS-TB"
 			(at 193.04 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -3511,6 +3511,17 @@
 			)
 		)
 		(property "Description" "-0.2A Ic, -40V Vce, Small Signal PNP Transistor, SOT-23"
+			(at 113.03 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PARTNO" "MMBT3906"
 			(at 113.03 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -3986,7 +3997,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "RC0402JR-0710KL"
+		(property "PARTNO" "RC0402FR-0710KL"
 			(at 217.17 71.12 0)
 			(hide yes)
 			(show_name no)

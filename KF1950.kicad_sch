@@ -4937,6 +4937,17 @@
 				)
 			)
 		)
+		(property "PARTNO" "KF1950"
+			(at 157.48 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "9"
 			(uuid "1a581a24-ff80-4778-9a77-575c4474b624")
 		)
@@ -5090,7 +5101,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "PARTNO" "EMK105BJ105MV-F"
+		(property "PARTNO" "CC0603KRX7R7BB104"
 			(at 66.04 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -5193,7 +5204,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "EMK105BJ105MV-F"
+		(property "PARTNO" "CC0603KRX7R7BB104"
 			(at 35.56 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -5296,7 +5307,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "EMK105BJ105MV-F"
+		(property "PARTNO" "CC0603KRX7R7BB104"
 			(at 125.73 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -5478,7 +5489,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CL05A104KO5NNNC"
+		(property "PARTNO" "CC0402KRX7R6BB104"
 			(at 115.57 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -5559,6 +5570,17 @@
 		)
 		(property "Description" "Resistor, US symbol"
 			(at 86.36 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PARTNO" "RC0402FR-07549RL"
+			(at 86.36 121.92 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5658,7 +5680,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "RC0402FR-0720KL"
+		(property "PARTNO" "RC0402JR-070RL"
 			(at 229.87 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -5841,7 +5863,7 @@
 				)
 			)
 		)
-		(property "PARTNO" ""
+		(property "PARTNO" "CC1206MKX5R5BB107"
 			(at 160.02 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -5944,7 +5966,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CL05A104KO5NNNC"
+		(property "PARTNO" "CC0402KRX7R6BB104"
 			(at 43.18 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -6025,6 +6047,17 @@
 		)
 		(property "Description" "Resistor, US symbol"
 			(at 210.82 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PARTNO" "RC0402FR-0710KL"
+			(at 210.82 96.52 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6205,7 +6238,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CL05A104KO5NNNC"
+		(property "PARTNO" "CC0402KRX7R6BB104"
 			(at 105.41 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -6286,6 +6319,17 @@
 		)
 		(property "Description" "Resistor, US symbol"
 			(at 90.17 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PARTNO" "RC0402FR-07499RL"
+			(at 90.17 121.92 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6385,7 +6429,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "RC0402FR-0720KL"
+		(property "PARTNO" "RC0402FR-0710KL"
 			(at 200.66 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -6634,6 +6678,17 @@
 				)
 			)
 		)
+		(property "PARTNO" "RC0402FR-0710KL"
+			(at 196.85 40.64 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "528ad14d-48fb-4db9-8257-6d37421f8331")
 		)
@@ -6704,6 +6759,17 @@
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
 			(at 119.38 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PARTNO" "CC0402KRX7R6BB104"
+			(at 119.38 121.92 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6784,6 +6850,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 187.96 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PARTNO" "CC0805KPX5R6BB106"
 			(at 187.96 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -6886,7 +6963,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CL05A104KO5NNNC"
+		(property "PARTNO" "CC0402KRX7R6BB104"
 			(at 242.57 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -7134,7 +7211,7 @@
 				)
 			)
 		)
-		(property "PARTNO" ""
+		(property "PARTNO" "CC1210MKX5R5BB107"
 			(at 147.32 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -7215,6 +7292,17 @@
 		)
 		(property "Description" "Resistor, US symbol"
 			(at 129.54 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PARTNO" "RC0402FR-0727RL"
+			(at 129.54 121.92 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7393,7 +7481,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "RC0402FR-0720KL"
+		(property "PARTNO" "RC0402JR-070RL"
 			(at 229.87 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -7474,6 +7562,17 @@
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
 			(at 124.46 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PARTNO" "CC0402KRX7R6BB104"
+			(at 124.46 121.92 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7731,7 +7830,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "RC0402FR-0720KL"
+		(property "PARTNO" "RC0402JR-070RL"
 			(at 229.87 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -7969,6 +8068,17 @@
 		)
 		(property "Description" "Resistor, US symbol"
 			(at 74.93 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PARTNO" "RC0402JR-070RL"
+			(at 74.93 121.92 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8217,6 +8327,17 @@
 				)
 			)
 		)
+		(property "PARTNO" "CC0402KRX7R6BB104"
+			(at 139.7 100.33 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "7ea73515-4f96-4274-86e0-d0f65bf44bbe")
 		)
@@ -8287,6 +8408,17 @@
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
 			(at 102.87 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PARTNO" "CC0402KRX7R6BB104"
+			(at 102.87 120.65 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8447,6 +8579,17 @@
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
 			(at 137.16 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PARTNO" "CC0402KRX7R6BB104"
+			(at 137.16 123.19 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8653,6 +8796,17 @@
 				)
 			)
 		)
+		(property "PARTNO" "RC0402FR-07332RL"
+			(at 96.52 114.3 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "5942baff-d4d5-4f56-9472-2cb3f463d1ce")
 		)
@@ -8811,6 +8965,17 @@
 				)
 			)
 		)
+		(property "PARTNO" "RC0402FR-07442RL"
+			(at 80.01 111.76 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "0c4922a3-32d4-4bbb-b7bc-936c7b61e5bc")
 		)
@@ -8881,6 +9046,17 @@
 		)
 		(property "Description" "Resistor, US symbol"
 			(at 129.54 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PARTNO" "RC0402FR-0733RL"
+			(at 129.54 100.33 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9055,6 +9231,17 @@
 				)
 			)
 		)
+		(property "PARTNO" "MMBT3906"
+			(at 201.93 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "04f57e9f-c942-407a-8811-dc9cac1ee9a0")
 		)
@@ -9150,7 +9337,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CL05A104KO5NNNC"
+		(property "PARTNO" "CC0402KRX7R6BB104"
 			(at 181.61 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -9240,6 +9427,17 @@
 				)
 			)
 		)
+		(property "PARTNO" "RC0402FR-071KL"
+			(at 177.8 106.68 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "6ba20f34-e36a-49e4-91b5-6105a621f9f7")
 		)
@@ -9310,6 +9508,17 @@
 		)
 		(property "Description" "Resistor, US symbol"
 			(at 195.58 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PARTNO" "RC0402FR-0710KL"
+			(at 195.58 101.6 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9488,7 +9697,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "RC0402FR-0720KL"
+		(property "PARTNO" "RC0402JR-070RL"
 			(at 229.87 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -9591,7 +9800,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "EMK105BJ105MV-F"
+		(property "PARTNO" "CC0603KRX7R7BB104"
 			(at 135.89 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -9760,6 +9969,17 @@
 				)
 			)
 		)
+		(property "PARTNO" "RC0402FR-07402RL"
+			(at 107.95 120.65 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "a6a1e6b6-0038-4931-a178-433896086673")
 		)
@@ -9830,6 +10050,17 @@
 			)
 		)
 		(property "Description" "500mA Low drop-out regulator, Fixed Output 1.8V, SOT-23-5"
+			(at 46.99 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PARTNO" "TLV78518PDBVR"
 			(at 46.99 31.75 0)
 			(hide yes)
 			(show_name no)
