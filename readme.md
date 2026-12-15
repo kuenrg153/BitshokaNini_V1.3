@@ -1,78 +1,96 @@
 ```
 Open Source is Intrinsic to Bitcoin
 ```
-# The bitshoka V1.0
-The Bitshoka V1.0 is based entirely off of the Bitaxe. The only difference are the logos on Schematic and PCB.
-Huge shoutout to skot for all the work he did create this project!
-The aim Bitshoka V1.0 is to have a Made in Africa Bitcoin miner that works as a platform to get people interested in and familiar with Bitcoin mining.
-We hope that this is the first of a number of contributions the Bitshoka team can make to the bitcoin network.
+# bitaxeNini V1.3
 
-# The bitaxeGamma
-bitaxe is a fully open source Bitcoin ASIC miner aimed at decentralizing mining. bitaxeGamma is the 5th major revision of the bitaxe that now includes the BM1370 ASIC from the Antminer S21 Pro
+bitaxeNini is a single-ASIC, open source Bitcoin miner built around the **KF1950** ASIC from Whatsminer hashboards. It is derived from the [bitaxeGamma](https://github.com/bitaxeorg/bitaxeGamma): the ESP32-S3 controller, TPS546 core regulator and fan control are carried over, and the ASIC section is redesigned for the KF1950.
 
-![bitaxeUltra assembled](doc/gamma.png)
+It is a Bitshoka project. The aim is a Made in Africa Bitcoin miner that gets people interested in and familiar with Bitcoin mining. Huge thanks to Skot and the Bitaxe community, whose work this builds on.
 
-## Goals
-- **Easy**: Just plug it in and mine Bitcoin over WiFi. No external computer needed.
-- **Practical**: low cost, low noise, low power, low maintenance. You can run this at home.
-- **ASIC Power**: High efficiency and hashrate, based on the latest and greatest Application Specific Integrated Circuits.
-- **Versatile**: Mine to any StratumV1 pool, Lottery mine, Solo mine, Or hack it to do whatever you want.
-- **Bitcoin Ethos**: Fully open source, permissionless and decentralized to support the worldwide freedom money.
+![bitaxeNini V1.3](doc/bitaxeNini_V1.3_iso.png)
 
-## ASIC
-At the heart of the bitaxeGamma is a BM1370 Bitcoin mining ASIC from the Antminer S21 Pro from Bitmain. It's not open source.
+| Top | Bottom |
+|---|---|
+| ![Top](doc/bitaxeNini_V1.3_top.png) | ![Bottom](doc/bitaxeNini_V1.3_bottom.png) |
 
-- Bitmain claims the BM1370 has 15 J/TH efficiency. We can get pretty close to that with the BitaxeGamma
-- The Antminer S21 Pro has a nominal hashrate of 234 TH/s. There are 3 hashboards with 65 chips each, for a total of 195 chips. The bitaxeGamma has a single one of these chips. That means _about_ 1.2 TH/s per bitaxeGamma. Initial testing looks good!
-- The BM1370 is brand new and isn't available individually yet. The best place to get these chips is right out of a S21 Pro.
-- The BM1370 has a different footprint and pinout from the BM1368, BM1366, BM1397 and BM1387 in previous bitaxe.
+## At a glance
 
-## Current Status
-- BitaxeGamma 600 is working well and has been released!
-- In addition to higher hashrate, the Gamma also uses more power. Please pay attemtion to hash frequency and voltage settings as it's much easier to overheat, especially when using the stock heatsink and fan.
-- BM1370 firmware support has been added to [esp-miner](https://github.com/skot/esp-miner)
-- Be sure to check the [HW issues](https://github.com/skot/bitaxe/issues) for known bugs, reworks and errata.
-- This is an _advanced_ build! You can do it, but if you're not looking for a project, it might be best to buy one pre-assembled from one of the [many sellers](https://bitaxe.org/legit.html). Check [Skot's method](assembly.md) of hand assembling PCBs.
+| | |
+|---|---|
+| ASIC | 1 × KF1950 (bottom side) |
+| Core voltage | ~0.3–0.4 V, set by firmware over PMBus |
+| Core regulator | TPS546D24A, single phase |
+| Input | **5 V DC only**, 5.5 × 2.1 mm centre-positive barrel jack |
+| Controller | ESP32-S3-WROOM-1, Wi-Fi |
+| Fan / temperature | EMC2101, 4-pin 5 V PWM fan, remote diode beside the ASIC |
+| PCB | 4 layers, 1.6 mm |
 
-## PCB Hardware
-This repo contains all of the design files for the PCB. [KiCAD](https://www.kicad.com) software is used. There is a BOM file for all of the components that get soldered to the PCB. 
+## What's new in V1.3
 
-- Order PCBs from your favorite PCB shop, like [JLCPCB](https://jlcpcb.com), [SeeedStudio](https://www.seeedstudio.com/fusion_pcb.html), or [PCBWay](https://www.pcbway.com)
-    - Gerbers are in the `Manufacturing Files` dir. PCBs are 4-layer, 6mil trace/space and 0.3mm hole compatible. 1oz outer / 0.5oz inner layer thickness works well.
-    - Make sure to order stencils too. These are the "paste" layers in the gerbers folder. one for top and one for bottom.
-- All PCB parts except the ASIC are available from [DigiKey](https://www.digikey.com/en/products) and others. You can find Digikey part numbers on the DK tab of the BOM
+- **KF1950 footprint corrected.** On V1.2 the core VDD and VSS pads were swapped. V1.3 uses the corrected footprint, and the ASIC area is re-routed.
+- **Fan controller power fixed.** The EMC2101 now has its 3V3 supply.
+- **VDD monitor:** the op-amp gain is now 3, so it reads up to about 0.6 V without clipping. A 100 Ω resistor isolates its output, and the unused half of the op-amp is tied off.
+- **Board cleanup:**
+  - vias limited to 0.3 and 0.4 mm drills
+  - metric track widths and 0.16 mm minimum clearance
+  - the large front copper window and the copper logo removed, so no signal copper is left exposed
+  - silkscreen cleaned up
+- **Test points:** now named on the silkscreen. Names ending `_IN` are on the ESP32 side of the ASIC, and `_OUT` on the chain side.
 
-## Extra Hardware
-There are a few other hardware components that are needed for a complete bitaxe.
+## Status
 
-- **Heatsink**
-	- [40x40mm heatsink and 5V fan](https://www.aliexpress.com/item/2251832861666365.html) from a random AliExpress seller. The fans are crap, but the heatsinks are good.  
-- **Fan**
-	- You **must** have active cooling on the bitaxe. The heatsink alone is not enough.
-	- The Bitaxe has a connector for a 4pin, 5V PWM fan. 40mm square, 20mm thick fans work nicely with the suggested heatsink. Make sure to get a 5V fan! 12V spin, but slowly overheating your Bitaxe..
-	- Upgrade your fan with the [Noctua NF-A4x10](https://noctua.at/en/nf-a4x10-5v-pwm) 5V 4-Pin fan for a much more pleasant experience.
-- **Thermal compound**
-	- Use a good quality thermal compound between the heatsink and ASIC. [Thermal Grizzly Kryonaut](https://www.amazon.com/Thermal-Grizzly-Kryonaut-Grease-Paste/dp/B011F7W3LU) has been known to work well.  
-- **Display**
-	- Supports 0.91" SSD1306-based I2C OLED Module. [Example Amazon seller](https://www.amazon.com/gp/product/B08ZY4YBHL). Make sure to get the male pins to interface with the Bitaxe PCB. 
-- **Power Supply**
-	- **5V DC Only!** Anything else will damage the Bitaxe. Be careful and double-check your power supply is 5V. Many other voltage power supplies use the same connector.
-	- The power supply needs to supply in excess of 4A (20W) and not drop below 5V. Often times you have to use a power supply rated for 25-30W to get this!
- 		- The [Meanwell GST60A05-P1J](https://www.digikey.com/en/products/detail/mean-well-usa-inc/GST60A05-P1J/7703709) at 30 Watts is the cadillac of 5V PSUs and is working well with the Gamma.  
-	- The bitaxe uses a 5.5x2.1mm, center-positive barrel jack. 5.5x2.5mm plugs have been known to work.
-- **Stand**
-	- The PCB has corner mounting holes. You're going to want a stand to mount your Bitaxe. Many excellent 3D printed designs are available.
+V1.2 was built and works apart from the reversed core connection, which V1.3 fixes. V1.3 has not been built yet.
+
+This is an _advanced_ build. Check [assembly.md](assembly.md) for hand-assembly tips.
+
+## PCB hardware
+
+This repo contains the full [KiCad](https://www.kicad.org) 10 design.
+
+- **Ordering:** the gerbers and drill files are in `Manufacturing Files/gerbers`.
+  - Minimum features are 0.16 mm track/space and 0.3 mm drill.
+  - Order **ENIG** finish. The ASIC's exposed copper needs a flat surface for the heatsink pad.
+  - Order stencils for both sides, from the top and bottom paste layers.
+- **Assembly:** the BOM and placement files are in `Manufacturing Files`.
+  - `BitshokaNini_V1.3.csv` is the BOM.
+  - `BitshokaNini_V1.3-all-pos.csv` is the placement file.
+  - The KF1950 is not sold on its own; it comes from Whatsminer hashboards.
+
+## Cooling
+
+The KF1950 has no exposed die, so most of its heat goes into the PCB through the vias under the chip.
+
+- **Bottom heatsink:** sits directly on the ASIC. The silkscreen shows a 40 × 40 mm outline between mounting holes H5–H8.
+- **Top heatsink:** optional, sized 10 × 10 mm or smaller. It goes over the copper area above the ASIC, which exposes both the core VDD and GND.
+  - **Use an insulating thermal pad.** Bare metal or conductive paste there shorts the core rail.
+- **Fan:** a 4-pin 5 V PWM fan on J6 is required.
+
+## Power supply
+
+- **5 V DC only.** Anything higher damages the board, and there is no reverse-polarity or over-voltage protection.
+- Budget about 25 W, and use a supply rated 30 W (6 A) or more that holds 5 V under load.
+- The barrel jack is rated for 5.5 A.
+
+## Connectors and programming
+
+- **USB-C (J5):** data only. VBUS is not connected, so the board must also be powered from the barrel jack while flashing.
+- **Tag-Connect TC2030 (J2):** alternative programming and serial access.
+- **J3:** 0.91" SSD1306 I2C OLED display.
+- **J4 (BAP):** accessory port (not fitted by default).
+- **SW1 / SW2:** RESET and BOOT.
 
 ## Firmware
-- The [ESP-Miner](https://github.com/skot/ESP-Miner) has initial support for the BM1370 ASIC. Improvements are ongoing.
 
+KF1950 support is in the `nini-kf1950` branch of [kuenrg153/ESP-Miner](https://github.com/kuenrg153/ESP-Miner/tree/nini-kf1950), a fork of [ESP-Miner](https://github.com/bitaxeorg/ESP-Miner).
 
+Stock Bitaxe firmware has no KF1950 support, and its default core voltages are far above what the KF1950 takes, so **do not flash stock Bitaxe firmware on this board.**
 
-### ESP32 Programming Requirements
-- As of the bitaxeUltra, all ESP32 programming is done through a USB-C cable and connector on the bitaxe. See [ESP-Miner](https://github.com/skot/ESP-Miner) for more details.
+## More information
 
-## More Information
-- Project page at [bitaxe.org](https://bitaxe.org)
-- [Open Source Miners United](discord.gg/osmu) Discord chat
-- [building.md](building.md) for PCB ordering tips
-- [assembly.md](assembly.md) for assembly tips
+- [building.md](building.md): PCB ordering tips
+- [assembly.md](assembly.md): assembly tips
+- [Bitaxe](https://bitaxe.org) and the [Open Source Miners United](https://discord.gg/osmu) Discord
+
+## License
+
+GPL-3.0; see [LICENSE](LICENSE).
