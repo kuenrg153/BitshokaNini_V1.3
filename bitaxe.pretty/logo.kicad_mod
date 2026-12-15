@@ -42,7 +42,7 @@
       (xy -5.313372 -6.407162)
     )
 
-    (stroke (width 0) (type solid)) (fill solid) (layer "F.Mask") (tstamp 207ec575-8854-4681-bc4c-3c95fa4a7aaf))
+    (stroke (width 0) (type solid)) (fill solid) (layer "F.SilkS") (tstamp 207ec575-8854-4681-bc4c-3c95fa4a7aaf))
   (fp_poly
     (pts
       (xy -1.729719 -4.95436)
@@ -177,7 +177,7 @@
       (xy -1.729987 -5.740525)
     )
 
-    (stroke (width 0) (type solid)) (fill solid) (layer "F.Mask") (tstamp 99bb5743-3c94-47bd-ba4c-8178ba100894))
+    (stroke (width 0) (type solid)) (fill solid) (layer "F.SilkS") (tstamp 99bb5743-3c94-47bd-ba4c-8178ba100894))
   (fp_poly
     (pts
       (xy -5.722302 -4.174576)
@@ -333,7 +333,7 @@
       (xy -5.739137 -4.184982)
     )
 
-    (stroke (width 0) (type solid)) (fill solid) (layer "F.Mask") (tstamp ca955432-49c8-4492-b768-1b34027d39c3))
+    (stroke (width 0) (type solid)) (fill solid) (layer "F.SilkS") (tstamp ca955432-49c8-4492-b768-1b34027d39c3))
   (fp_poly
     (pts
       (xy 12.742715 -4.128025)
@@ -630,7 +630,7 @@
       (xy 12.716834 -4.144276)
     )
 
-    (stroke (width 0) (type solid)) (fill solid) (layer "F.Mask") (tstamp 75213936-363c-4852-9874-17701af39db5))
+    (stroke (width 0) (type solid)) (fill solid) (layer "F.SilkS") (tstamp 75213936-363c-4852-9874-17701af39db5))
   (fp_poly
     (pts
       (xy 1.815003 -4.131469)
@@ -947,7 +947,7 @@
       (xy 1.775291 -4.143662)
     )
 
-    (stroke (width 0) (type solid)) (fill solid) (layer "F.Mask") (tstamp 2fb154be-b715-4358-acd2-e7007961f7b2))
+    (stroke (width 0) (type solid)) (fill solid) (layer "F.SilkS") (tstamp 2fb154be-b715-4358-acd2-e7007961f7b2))
   (fp_poly
     (pts
       (xy 8.45027 -4.13291)
@@ -1281,7 +1281,7 @@
       (xy 8.431233 -4.146513)
     )
 
-    (stroke (width 0) (type solid)) (fill solid) (layer "F.Mask") (tstamp 458dd13e-cc61-4847-9172-dddc3aaae6c9))
+    (stroke (width 0) (type solid)) (fill solid) (layer "F.SilkS") (tstamp 458dd13e-cc61-4847-9172-dddc3aaae6c9))
   (fp_poly
     (pts
       (xy -9.751582 -6.347253)
@@ -1793,5 +1793,5 @@
       (xy -9.831224 -6.419205)
     )
 
-    (stroke (width 0) (type solid)) (fill solid) (layer "F.Mask") (tstamp aa9c27dd-1c03-4dbe-a6aa-36c4419a88da))
+    (stroke (width 0) (type solid)) (fill solid) (layer "F.SilkS") (tstamp aa9c27dd-1c03-4dbe-a6aa-36c4419a88da))
 )

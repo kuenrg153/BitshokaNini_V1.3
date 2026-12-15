@@ -5,9 +5,9 @@
 	(uuid "e63e39d7-6ac0-4ffd-8aa3-1841a4541b55")
 	(paper "A4")
 	(title_block
-		(title "bitshoka")
-		(date "2024-09-26")
-		(rev "601")
+		(title "bitaxeNini V1.3")
+		(date "2026-12-14")
+		(rev "1000")
 	)
 	(lib_symbols
 		(symbol "Connector:Barrel_Jack_Switch"
@@ -771,10 +771,10 @@
 		)
 		(uuid "c92d4cc8-7c37-4473-8226-2ae991ea0554")
 	)
-	(text_box "Bitshoka V1.2 is based almost entirely \noff of Bitaxe Gamma by skot\nhttps://github.com/bitaxeorg/bitaxeGamma\nCredit to him, faults are my own!\n\n"
+	(text_box "Bitshoka V1.x is based almost entirely \noff of Bitaxe Gamma by skot\nhttps://github.com/bitaxeorg/bitaxeGamma\nCredit to him, faults are my own!\n\n"
 		(exclude_from_sim no)
 		(at 34.29 116.84 0)
-		(size 138.43 22.86)
+		(size 138.43 23.8158)
 		(margins 2.25 2.25 2.25 2.25)
 		(stroke
 			(width 0)
@@ -1541,7 +1541,7 @@
 			)
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(reference "FID2")
 					(unit 1)
@@ -1617,7 +1617,7 @@
 			)
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(reference "FID3")
 					(unit 1)
@@ -1693,7 +1693,7 @@
 			)
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(reference "FID4")
 					(unit 1)
@@ -1769,7 +1769,7 @@
 			)
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(reference "FID6")
 					(unit 1)
@@ -1788,8 +1788,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2d5c8dc1-a7b2-4a2e-9713-7f4fc272efda")
-		(property "Reference" "VIN1"
-			(at 80.01 36.83 90)
+		(property "Reference" "TP1"
+			(at 81.2799 37.465 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1798,9 +1799,8 @@
 				)
 			)
 		)
-		(property "Value" "TestPoint"
-			(at 81.2799 37.465 90)
-			(hide yes)
+		(property "Value" "VIN"
+			(at 80.01 36.83 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1847,9 +1847,9 @@
 			(uuid "508eb2bd-da4b-4a01-8e79-95f28f36f21d")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
-					(reference "VIN1")
+					(reference "TP1")
 					(unit 1)
 				)
 			)
@@ -1866,8 +1866,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "418f2cde-f91e-4839-acdd-4673be10cedc")
-		(property "Reference" "GND2"
-			(at 80.01 54.61 90)
+		(property "Reference" "TP2"
+			(at 78.7401 53.975 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1876,9 +1877,8 @@
 				)
 			)
 		)
-		(property "Value" "TestPoint"
-			(at 78.7401 53.975 90)
-			(hide yes)
+		(property "Value" "GND"
+			(at 80.01 54.61 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1925,9 +1925,9 @@
 			(uuid "8963e587-92ed-49be-9a25-baa69758d7ce")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
-					(reference "GND2")
+					(reference "TP2")
 					(unit 1)
 				)
 			)
@@ -2001,7 +2001,7 @@
 			)
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(reference "H8")
 					(unit 1)
@@ -2117,7 +2117,7 @@
 			(uuid "ee01e01f-0981-4424-9b9e-59c0ad16c239")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(reference "J1")
 					(unit 1)
@@ -2196,7 +2196,7 @@
 			(uuid "9e819c39-9462-47ba-8ad3-fbdca4b36a97")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(reference "H1")
 					(unit 1)
@@ -2272,7 +2272,7 @@
 			)
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(reference "H7")
 					(unit 1)
@@ -2348,7 +2348,7 @@
 			)
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(reference "FID1")
 					(unit 1)
@@ -2424,7 +2424,7 @@
 			)
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(reference "FID8")
 					(unit 1)
@@ -2500,7 +2500,7 @@
 			)
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(reference "FID5")
 					(unit 1)
@@ -2576,7 +2576,7 @@
 			)
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(reference "H6")
 					(unit 1)
@@ -2652,7 +2652,7 @@
 			)
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(reference "FID7")
 					(unit 1)
@@ -2728,7 +2728,7 @@
 			)
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(reference "H5")
 					(unit 1)
@@ -2807,7 +2807,7 @@
 			(uuid "cc5077cc-a1f2-49b4-8b0a-ecd985e45e5e")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(reference "H3")
 					(unit 1)
@@ -2886,7 +2886,7 @@
 			(uuid "4ec53169-08ea-44de-811a-ca85b073dcdb")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(reference "H2")
 					(unit 1)
@@ -2965,7 +2965,7 @@
 			(uuid "83cef93f-ea18-4706-b6fa-fdb244eb8c39")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(reference "H4")
 					(unit 1)
@@ -3039,7 +3039,7 @@
 			)
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(reference "U1")
 					(unit 1)
@@ -3146,7 +3146,7 @@
 			)
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(page "4")
 				)
@@ -3232,7 +3232,7 @@
 			)
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(page "5")
 				)
@@ -3357,7 +3357,7 @@
 			)
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(page "2")
 				)
@@ -3503,7 +3503,7 @@
 			)
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(page "3")
 				)

@@ -5,9 +5,9 @@
 	(uuid "5ffa02c9-1f90-4b06-abee-1fc0c47a0c88")
 	(paper "A4")
 	(title_block
-		(title "bitaxeGamma")
-		(date "2024-09-26")
-		(rev "601")
+		(title "Bitaxe Nini V1.3")
+		(date "2026-12-14")
+		(rev "1000")
 	)
 	(lib_symbols
 		(symbol "Connector:TestPoint"
@@ -2325,6 +2325,12 @@
 		(uuid "08479186-7216-4268-96e4-2d5d8828efb3")
 	)
 	(junction
+		(at 135.89 101.6)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "14bca5f0-27a3-4e4b-bb02-3dbbc7174808")
+	)
+	(junction
 		(at 125.73 50.8)
 		(diameter 0.9144)
 		(color 0 0 0 0)
@@ -2385,12 +2391,6 @@
 		(uuid "4ed426dd-64f8-41db-ba91-e81264217e9e")
 	)
 	(junction
-		(at 142.24 124.46)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "53af00ba-e9ad-4bfe-a209-831179f3fa58")
-	)
-	(junction
 		(at 105.41 63.5)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2439,7 +2439,7 @@
 		(uuid "8db29ff1-0da2-43db-bd5a-ad3930dbf3a4")
 	)
 	(junction
-		(at 157.48 96.52)
+		(at 157.48 92.71)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8e72ce1a-8435-478f-b6ab-03bca53ce2ed")
@@ -2557,6 +2557,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f82cdccb-f8bd-4648-8dce-51de90e68c99")
+	)
+	(junction
+		(at 139.7 92.71)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "fc48f4d6-a8be-42f2-b723-608768826ae7")
 	)
 	(no_connect
 		(at 54.61 31.75)
@@ -2691,6 +2697,16 @@
 			(type default)
 		)
 		(uuid "107e64a5-3075-42be-8746-e18e630c32c6")
+	)
+	(wire
+		(pts
+			(xy 135.89 99.06) (xy 135.89 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "10c7c9ff-fcad-48bc-867a-8edb5ffaa273")
 	)
 	(wire
 		(pts
@@ -2874,6 +2890,16 @@
 	)
 	(wire
 		(pts
+			(xy 139.7 93.98) (xy 139.7 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2a68d0a7-df81-4207-9fee-3bbdf702ed3f")
+	)
+	(wire
+		(pts
 			(xy 124.46 116.84) (xy 124.46 119.38)
 		)
 		(stroke
@@ -3024,6 +3050,16 @@
 	)
 	(wire
 		(pts
+			(xy 133.35 101.6) (xy 135.89 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4187b128-e472-479b-aa70-97c3bb1f2575")
+	)
+	(wire
+		(pts
 			(xy 102.87 127) (xy 105.41 127)
 		)
 		(stroke
@@ -3094,13 +3130,23 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 92.71) (xy 129.54 96.52)
+			(xy 129.54 88.9) (xy 129.54 92.71)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "4c0fdbf6-1702-4fea-8d31-62ac255db967")
+	)
+	(wire
+		(pts
+			(xy 187.96 92.71) (xy 187.96 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4cc09cb5-115c-4890-80f4-9ddc7b1ec422")
 	)
 	(wire
 		(pts
@@ -3194,7 +3240,7 @@
 	)
 	(wire
 		(pts
-			(xy 157.48 96.52) (xy 157.48 97.79)
+			(xy 157.48 92.71) (xy 157.48 97.79)
 		)
 		(stroke
 			(width 0)
@@ -3254,6 +3300,16 @@
 	)
 	(wire
 		(pts
+			(xy 139.7 101.6) (xy 135.89 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "66538166-c0a1-48e5-b436-437e460ab14d")
+	)
+	(wire
+		(pts
 			(xy 90.17 118.11) (xy 90.17 114.3)
 		)
 		(stroke
@@ -3271,6 +3327,16 @@
 			(type default)
 		)
 		(uuid "673ce698-66cd-4b45-88bc-82d33e44422d")
+	)
+	(wire
+		(pts
+			(xy 139.7 99.06) (xy 139.7 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "67566de2-ba84-42f6-a433-901a1a77028a")
 	)
 	(wire
 		(pts
@@ -3354,13 +3420,23 @@
 	)
 	(wire
 		(pts
-			(xy 157.48 96.52) (xy 187.96 96.52)
+			(xy 157.48 92.71) (xy 187.96 92.71)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "8053ae7e-b337-4566-8b58-d2258f8da03a")
+	)
+	(wire
+		(pts
+			(xy 124.46 104.14) (xy 142.24 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "80d7ab15-218e-4acf-88f4-c4d621510791")
 	)
 	(wire
 		(pts
@@ -3624,7 +3700,7 @@
 	)
 	(wire
 		(pts
-			(xy 157.48 96.52) (xy 139.7 96.52)
+			(xy 157.48 92.71) (xy 139.7 92.71)
 		)
 		(stroke
 			(width 0)
@@ -3694,7 +3770,7 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 104.14) (xy 129.54 116.84)
+			(xy 129.54 100.33) (xy 129.54 116.84)
 		)
 		(stroke
 			(width 0)
@@ -3784,16 +3860,6 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 124.46) (xy 139.7 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b13c5326-1e22-417c-ad08-a14be9f54ebb")
-	)
-	(wire
-		(pts
 			(xy 233.68 46.99) (xy 238.76 46.99)
 		)
 		(stroke
@@ -3821,6 +3887,16 @@
 			(type default)
 		)
 		(uuid "b79604a8-e453-4e72-946d-b736abf1f448")
+	)
+	(wire
+		(pts
+			(xy 135.89 92.71) (xy 135.89 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b7d64afe-bfba-42c7-be20-a2df4bd4e7e7")
 	)
 	(wire
 		(pts
@@ -3894,16 +3970,6 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 102.87) (xy 139.7 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cc061ed2-5f17-4117-8c30-a0c211d8655d")
-	)
-	(wire
-		(pts
 			(xy 66.04 29.21) (xy 66.04 31.75)
 		)
 		(stroke
@@ -3974,16 +4040,6 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 96.52) (xy 139.7 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d1bce9de-6d8e-41b6-821b-4de0defc6206")
-	)
-	(wire
-		(pts
 			(xy 135.89 53.34) (xy 135.89 50.8)
 		)
 		(stroke
@@ -4051,16 +4107,6 @@
 			(type default)
 		)
 		(uuid "de06ccb2-bba7-4a77-a4e5-d05b27dd705b")
-	)
-	(wire
-		(pts
-			(xy 137.16 104.14) (xy 142.24 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e0b8d2ab-44d1-4467-a889-a94c169d2516")
 	)
 	(wire
 		(pts
@@ -4184,6 +4230,16 @@
 	)
 	(wire
 		(pts
+			(xy 139.7 92.71) (xy 135.89 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f3bb415c-aafd-4d2f-b24e-4babfb527d4d")
+	)
+	(wire
+		(pts
 			(xy 49.53 170.18) (xy 57.15 170.18)
 		)
 		(stroke
@@ -4251,6 +4307,16 @@
 			(type default)
 		)
 		(uuid "ffd1d788-bbbf-4341-b84f-fbd06b60118d")
+	)
+	(label "1V8"
+		(at 238.76 52.07 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "05ed6d93-b34a-4e25-8252-1517ae9e642e")
 	)
 	(label "GND"
 		(at 238.76 46.99 180)
@@ -4372,6 +4438,16 @@
 		)
 		(uuid "6e555c46-4431-4d80-b80a-576bb312ce94")
 	)
+	(label "GND"
+		(at 133.35 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7121b996-d399-4d1e-adef-b10f5eaf2f19")
+	)
 	(label "TXD_1V8"
 		(at 194.31 35.56 0)
 		(effects
@@ -4381,16 +4457,6 @@
 			(justify left bottom)
 		)
 		(uuid "731b4c1a-0f5b-4915-b32c-751614df2554")
-	)
-	(label "GND"
-		(at 238.76 52.07 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "742db54a-1f31-4f9c-a6a3-091da7fd5ba6")
 	)
 	(label "1V8"
 		(at 238.76 49.53 180)
@@ -4433,7 +4499,7 @@
 		(uuid "82a6146c-b36a-4344-80b7-90f6b9b46efb")
 	)
 	(label "1V8"
-		(at 129.54 92.71 0)
+		(at 129.54 88.9 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4553,7 +4619,7 @@
 		(uuid "cdbe70e5-6f12-421d-a125-9e73fa1d7c0f")
 	)
 	(label "CLKI"
-		(at 137.16 104.14 180)
+		(at 124.46 104.14 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4563,7 +4629,7 @@
 		(uuid "cf09101f-8930-41b8-8aeb-0538e0bf3021")
 	)
 	(label "VDD"
-		(at 154.94 96.52 0)
+		(at 154.94 92.71 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4784,7 +4850,7 @@
 			(uuid "618e8df8-5f86-4b9d-9cb5-5a4de7606c60")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "NT2")
 					(unit 1)
@@ -4803,8 +4869,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "041d2f2a-0f57-46f0-bb06-b6a697f730e2")
-		(property "Reference" "TXD2"
-			(at 177.8 104.14 90)
+		(property "Reference" "TP12"
+			(at 179.07 105.4099 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4814,9 +4881,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TestPoint"
-			(at 179.07 105.4099 90)
-			(hide yes)
+		(property "Value" "CLK_OUT"
+			(at 177.8 104.14 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4863,9 +4929,9 @@
 			(uuid "ed37ceeb-acb1-4cb0-bb00-cb46f0fd3161")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
-					(reference "TXD2")
+					(reference "TP12")
 					(unit 1)
 				)
 			)
@@ -5015,113 +5081,9 @@
 			(uuid "a516528b-5a34-45f9-87a8-19d977ca26a0")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "U8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 66.04 35.56 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0bcb61ae-b1ae-4d42-ba16-c9148879fff6")
-		(property "Reference" "C30"
-			(at 67.31 33.655 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Value" "1uF"
-			(at 67.945 39.37 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 66.04 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 66.04 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 66.04 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DK" "587-5514-1-ND"
-			(at 66.04 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.778 1.5113)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "PARTNO" "CC0603KRX7R7BB104"
-			(at 66.04 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "17d4e7d4-b214-4a39-8e27-a690e2b28f89")
-		)
-		(pin "2"
-			(uuid "0850aa19-4f16-4825-a1fc-db2f55b4d191")
-		)
-		(instances
-			(project "BitshokaNini_V1.2"
-				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
-					(reference "C30")
 					(unit 1)
 				)
 			)
@@ -5222,7 +5184,7 @@
 			(uuid "943699cc-027d-4ec8-b1b2-c1a473a6dd6d")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "C26")
 					(unit 1)
@@ -5325,9 +5287,101 @@
 			(uuid "bba4733f-2006-492d-9c6c-42518ea02bbc")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "C39")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 135.89 96.52 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "11fb567c-b525-4790-aedd-167c923be64f")
+		(property "Reference" "C41"
+			(at 130.81 95.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "10uF"
+			(at 137.16 95.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 135.89 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 135.89 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 135.89 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PARTNO" "CC0805KPX5R6BB106"
+			(at 135.89 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "b71719c4-c704-4537-8527-7d091e337c4a")
+		)
+		(pin "1"
+			(uuid "f0858411-d0de-4a27-a7df-559f2f0be0b9")
+		)
+		(instances
+			(project "BitshokaNini_V1.3"
+				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
+					(reference "C41")
 					(unit 1)
 				)
 			)
@@ -5345,8 +5399,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1be21737-a04b-4eaf-9766-1373afe302b5")
-		(property "Reference" "RST1"
-			(at 62.23 116.84 90)
+		(property "Reference" "TP13"
+			(at 60.9599 120.015 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5355,9 +5410,8 @@
 				)
 			)
 		)
-		(property "Value" "TestPoint"
-			(at 60.9599 120.015 90)
-			(hide yes)
+		(property "Value" "RST"
+			(at 62.23 116.84 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5404,9 +5458,9 @@
 			(uuid "99144168-6d4e-42de-96d3-b73d263ca8f3")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
-					(reference "RST1")
+					(reference "TP13")
 					(unit 1)
 				)
 			)
@@ -5507,7 +5561,7 @@
 			(uuid "ebf5b1ce-5ec1-4714-b38d-27b716f1f6c0")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "C38")
 					(unit 1)
@@ -5597,7 +5651,7 @@
 			(uuid "975fba8b-c992-4d5c-b598-84b6285d1cbf")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "R29")
 					(unit 1)
@@ -5698,7 +5752,7 @@
 			(uuid "740ba027-1988-411d-8634-51c810146970")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "R76")
 					(unit 1)
@@ -5718,8 +5772,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "314bb1f4-069f-4455-a981-2b644d6e5e66")
-		(property "Reference" "RXD1"
-			(at 62.23 109.22 90)
+		(property "Reference" "TP14"
+			(at 58.4201 106.045 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5728,9 +5783,8 @@
 				)
 			)
 		)
-		(property "Value" "TestPoint"
-			(at 58.4201 106.045 90)
-			(hide yes)
+		(property "Value" "RXD_IN"
+			(at 62.23 109.22 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5777,9 +5831,9 @@
 			(uuid "af5f6b4d-18a5-4a92-bbc9-63642ff65c73")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
-					(reference "RXD1")
+					(reference "TP14")
 					(unit 1)
 				)
 			)
@@ -5881,7 +5935,7 @@
 			(uuid "e6374405-2fe9-4f64-92e4-4450f20419ef")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "C35")
 					(unit 1)
@@ -5984,7 +6038,7 @@
 			(uuid "50f5f502-9c18-40f7-b9ee-9c95412a5867")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "C29")
 					(unit 1)
@@ -6074,7 +6128,7 @@
 			(uuid "758cb53a-0ec2-4033-8bba-6c5bc1fc9500")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "R37")
 					(unit 1)
@@ -6093,8 +6147,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4f7a1f1b-7e67-43e1-9dbf-2d320971cd4e")
-		(property "Reference" "0.9V1"
-			(at 179.07 116.84 90)
+		(property "Reference" "TP15"
+			(at 179.07 118.1099 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6104,9 +6159,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TestPoint"
-			(at 179.07 118.1099 90)
-			(hide yes)
+		(property "Value" "0.9V"
+			(at 179.07 116.84 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6153,9 +6207,9 @@
 			(uuid "098588f6-1f79-47e8-9af3-814e484bc7a8")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
-					(reference "0.9V1")
+					(reference "TP15")
 					(unit 1)
 				)
 			)
@@ -6256,7 +6310,7 @@
 			(uuid "ec0a885b-4c49-4983-8cba-f8e031d6eb10")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "C37")
 					(unit 1)
@@ -6270,10 +6324,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "563234ba-53a4-4752-b242-c7c640423d3d")
 		(property "Reference" "R30"
 			(at 91.44 125.73 90)
@@ -6346,9 +6400,112 @@
 			(uuid "bdf5dccf-b115-4fd5-8c1e-3821d3ce38be")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "R30")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 66.04 35.56 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5bee3512-9667-4f71-8b86-9ca93321f6de")
+		(property "Reference" "C30"
+			(at 68.58 34.29 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7uF"
+			(at 68.58 36.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 67.0052 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 66.04 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 66.04 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DK" "490-1309-1-ND"
+			(at 66.04 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PARTNO" ""
+			(at 66.04 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "be3c9605-8279-4d62-8d74-30dc96a1654d")
+		)
+		(pin "2"
+			(uuid "0afcf61d-d87e-4a81-b5fa-2b306dbc7607")
+		)
+		(instances
+			(project "BitshokaNini_V1.3"
+				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
+					(reference "C30")
 					(unit 1)
 				)
 			)
@@ -6447,7 +6604,7 @@
 			(uuid "70c5798f-7c3e-420a-b183-ca1ea97e3253")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "R21")
 					(unit 1)
@@ -6527,7 +6684,7 @@
 			(uuid "cd8b48a8-7918-4c62-aeed-13df04f9e45e")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "NT1")
 					(unit 1)
@@ -6546,8 +6703,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6a06ae40-96de-4cf4-9d19-e07dcba251db")
-		(property "Reference" "CTSI1"
-			(at 179.07 109.22 90)
+		(property "Reference" "TP16"
+			(at 179.07 110.4899 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6557,9 +6715,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TestPoint"
-			(at 179.07 110.4899 90)
-			(hide yes)
+		(property "Value" "CTSI_OUT"
+			(at 179.07 109.22 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6606,9 +6763,9 @@
 			(uuid "3476ba43-f1d4-4c16-b397-ec6e4c4db873")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
-					(reference "CTSI1")
+					(reference "TP16")
 					(unit 1)
 				)
 			)
@@ -6696,7 +6853,7 @@
 			(uuid "6107bfbe-02f9-402e-bdda-055450fcad3c")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "R17")
 					(unit 1)
@@ -6786,7 +6943,7 @@
 			(uuid "eea74785-9184-4430-a765-b6c772311240")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "C27")
 					(unit 1)
@@ -6827,7 +6984,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 187.96 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -6878,7 +7035,7 @@
 			(uuid "f8c9cf94-de93-4539-bf84-aab812a685b4")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "C33")
 					(unit 1)
@@ -6981,7 +7138,7 @@
 			(uuid "b50dac81-d263-4957-80e1-5887c1944a7b")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "C49")
 					(unit 1)
@@ -7125,7 +7282,7 @@
 			(uuid "b3707c5f-7d6f-42b3-a7e6-1f2ca81f2c47")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "U9")
 					(unit 1)
@@ -7229,7 +7386,7 @@
 			(uuid "4576f672-8426-4576-bfd4-ccb1a20e9ffa")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "C43")
 					(unit 1)
@@ -7319,7 +7476,7 @@
 			(uuid "02e2cc06-fa7b-46b2-8ce5-eb78622f37a9")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "R34")
 					(unit 1)
@@ -7338,8 +7495,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "84486d3f-044a-4480-b35a-18f0913b4362")
-		(property "Reference" "DIR_LO1"
-			(at 179.07 124.46 90)
+		(property "Reference" "TP17"
+			(at 179.07 125.7299 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7349,9 +7507,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TestPoint"
-			(at 179.07 125.7299 90)
-			(hide yes)
+		(property "Value" "DIR_LO"
+			(at 179.07 124.46 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7398,9 +7555,9 @@
 			(uuid "ffaecdd7-e744-44d2-9f94-89e018ae6db5")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
-					(reference "DIR_LO1")
+					(reference "TP17")
 					(unit 1)
 				)
 			)
@@ -7499,7 +7656,7 @@
 			(uuid "89836ade-138e-4ca9-9832-4c564c6ac801")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "R77")
 					(unit 1)
@@ -7589,7 +7746,7 @@
 			(uuid "c23fbb84-605b-4d04-9466-285ff259373c")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "C31")
 					(unit 1)
@@ -7608,8 +7765,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8947d453-2ca1-4ef0-a96d-945889b7a6be")
-		(property "Reference" "DIR_HI1"
-			(at 179.07 121.92 90)
+		(property "Reference" "TP18"
+			(at 179.07 123.1899 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7619,9 +7777,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TestPoint"
-			(at 179.07 123.1899 90)
-			(hide yes)
+		(property "Value" "DIR_HI"
+			(at 179.07 121.92 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7668,9 +7825,9 @@
 			(uuid "8c795e6d-25a3-4957-a2a8-f054a46de2d7")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
-					(reference "DIR_HI1")
+					(reference "TP18")
 					(unit 1)
 				)
 			)
@@ -7688,8 +7845,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8a36d767-40e9-4938-b063-cabedb13aa93")
-		(property "Reference" "RST_DET1"
-			(at 226.06 96.52 90)
+		(property "Reference" "TP19"
+			(at 222.885 95.2501 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7698,9 +7856,8 @@
 				)
 			)
 		)
-		(property "Value" "TestPoint"
-			(at 222.885 95.2501 90)
-			(hide yes)
+		(property "Value" "RST_DET"
+			(at 226.06 96.52 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7747,9 +7904,9 @@
 			(uuid "1f0bc491-5832-43ab-99ae-853f675450c9")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
-					(reference "RST_DET1")
+					(reference "TP19")
 					(unit 1)
 				)
 			)
@@ -7848,7 +8005,7 @@
 			(uuid "1c0f6d33-53fc-4051-979f-4a14f17d78e7")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "R75")
 					(unit 1)
@@ -7867,8 +8024,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8f8b612d-1238-4343-92d7-dfaa7b6daea0")
-		(property "Reference" "CLK1"
-			(at 63.5 170.18 90)
+		(property "Reference" "TP20"
+			(at 62.865 171.4499 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7877,9 +8035,8 @@
 				)
 			)
 		)
-		(property "Value" "TestPoint"
-			(at 62.865 171.4499 90)
-			(hide yes)
+		(property "Value" "CLK"
+			(at 63.5 170.18 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7926,9 +8083,9 @@
 			(uuid "8cb2e8d3-bbfc-4f1c-98ab-c1ac9039a38a")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
-					(reference "CLK1")
+					(reference "TP20")
 					(unit 1)
 				)
 			)
@@ -7945,8 +8102,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "92fbb09c-f0ff-457f-9880-5f1b31d841eb")
-		(property "Reference" "RXD2"
-			(at 179.07 111.76 90)
+		(property "Reference" "TP21"
+			(at 179.07 113.0299 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7956,9 +8114,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TestPoint"
-			(at 179.07 113.0299 90)
-			(hide yes)
+		(property "Value" "RXD_OUT"
+			(at 179.07 111.76 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8005,9 +8162,9 @@
 			(uuid "a6d31072-3e2e-4d3c-b9fe-0f862d2c5013")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
-					(reference "RXD2")
+					(reference "TP21")
 					(unit 1)
 				)
 			)
@@ -8095,7 +8252,7 @@
 			(uuid "169f9d3e-82d6-4d8c-8120-0e6bddeab758")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "R27")
 					(unit 1)
@@ -8115,8 +8272,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9dd86bb6-8bab-4b64-a3b4-bba0fd5bd861")
-		(property "Reference" "CTSI2"
-			(at 85.09 102.87 90)
+		(property "Reference" "TP22"
+			(at 86.3601 99.695 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8125,9 +8283,8 @@
 				)
 			)
 		)
-		(property "Value" "TestPoint"
-			(at 86.3601 99.695 90)
-			(hide yes)
+		(property "Value" "CTSI_IN"
+			(at 85.09 102.87 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8174,9 +8331,9 @@
 			(uuid "e2450a5f-d12e-48d3-978e-a940e98475d0")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
-					(reference "CTSI2")
+					(reference "TP22")
 					(unit 1)
 				)
 			)
@@ -8194,8 +8351,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a69b733d-f1c6-4fd5-8e46-07972bfba631")
-		(property "Reference" "RST_LO1"
-			(at 186.69 33.02 90)
+		(property "Reference" "TP23"
+			(at 188.595 34.2899 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8204,9 +8362,8 @@
 				)
 			)
 		)
-		(property "Value" "TestPoint"
-			(at 188.595 34.2899 90)
-			(hide yes)
+		(property "Value" "RST_LO"
+			(at 186.69 33.02 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8253,9 +8410,9 @@
 			(uuid "89b6e32f-8386-4c7c-b988-19b12e6671b7")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
-					(reference "RST_LO1")
+					(reference "TP23")
 					(unit 1)
 				)
 			)
@@ -8263,7 +8420,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 139.7 100.33 180)
+		(at 139.7 96.52 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8273,7 +8430,7 @@
 		(dnp no)
 		(uuid "abe0c939-13ee-4367-a471-8cd8b9001c85")
 		(property "Reference" "C34"
-			(at 140.97 99.06 90)
+			(at 140.97 95.25 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8284,7 +8441,7 @@
 			)
 		)
 		(property "Value" "0.1uF"
-			(at 140.97 106.68 90)
+			(at 140.97 102.87 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8295,7 +8452,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 139.7 100.33 0)
+			(at 139.7 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8306,7 +8463,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 139.7 100.33 0)
+			(at 139.7 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8317,7 +8474,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
-			(at 139.7 100.33 0)
+			(at 139.7 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8328,7 +8485,7 @@
 			)
 		)
 		(property "PARTNO" "CC0402KRX7R6BB104"
-			(at 139.7 100.33 90)
+			(at 139.7 96.52 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8345,7 +8502,7 @@
 			(uuid "56fbf6df-563a-4402-94d1-0b2558c6e572")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "C34")
 					(unit 1)
@@ -8435,7 +8592,7 @@
 			(uuid "30841bb0-0eb7-4d18-81a5-29044dbdc333")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "C28")
 					(unit 1)
@@ -8455,8 +8612,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b3d0e479-2e0c-4cfc-ad22-d45eda8804fc")
-		(property "Reference" "1V8"
-			(at 76.2 29.21 90)
+		(property "Reference" "TP24"
+			(at 75.565 27.9401 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8465,9 +8623,8 @@
 				)
 			)
 		)
-		(property "Value" "TestPoint"
-			(at 75.565 27.9401 90)
-			(hide yes)
+		(property "Value" "1V8"
+			(at 76.2 29.21 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8514,9 +8671,9 @@
 			(uuid "848268ce-2b6a-4de2-9578-4822d014c1b9")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
-					(reference "1V8")
+					(reference "TP24")
 					(unit 1)
 				)
 			)
@@ -8606,7 +8763,7 @@
 			(uuid "e0d3f17d-9781-4d48-a8ae-c0e86491ce13")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "C32")
 					(unit 1)
@@ -8724,7 +8881,7 @@
 			(uuid "b1e04842-f1f1-45e6-bf6e-7c8a43e11701")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "U7")
 					(unit 1)
@@ -8814,7 +8971,7 @@
 			(uuid "11e62477-99f4-4e98-a6b0-22b96f5af759")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "R31")
 					(unit 1)
@@ -8834,8 +8991,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "bcbbd6dc-e8ae-46a8-b75f-2d94a3191b21")
-		(property "Reference" "LO1"
-			(at 195.58 43.18 90)
+		(property "Reference" "TP25"
+			(at 197.485 44.4499 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8844,9 +9002,8 @@
 				)
 			)
 		)
-		(property "Value" "TestPoint"
-			(at 197.485 44.4499 90)
-			(hide yes)
+		(property "Value" "LO"
+			(at 195.58 43.18 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8893,9 +9050,9 @@
 			(uuid "5474a99a-647e-4982-bf1d-df67d5ee2eb6")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
-					(reference "LO1")
+					(reference "TP25")
 					(unit 1)
 				)
 			)
@@ -8983,7 +9140,7 @@
 			(uuid "cc8efe28-fba4-4c54-b304-45039766f04d")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "R28")
 					(unit 1)
@@ -8993,7 +9150,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_US")
-		(at 129.54 100.33 180)
+		(at 129.54 96.52 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9003,7 +9160,7 @@
 		(dnp no)
 		(uuid "cd1b5c97-4be3-4334-ad9a-cf2640f56168")
 		(property "Reference" "R33"
-			(at 130.81 104.14 90)
+			(at 130.81 100.33 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9013,7 +9170,7 @@
 			)
 		)
 		(property "Value" "33"
-			(at 130.81 96.52 90)
+			(at 130.81 92.71 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9023,7 +9180,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 128.524 100.076 90)
+			(at 128.524 96.266 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9034,7 +9191,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 100.33 0)
+			(at 129.54 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9045,7 +9202,7 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
-			(at 129.54 100.33 0)
+			(at 129.54 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9056,7 +9213,7 @@
 			)
 		)
 		(property "PARTNO" "RC0402FR-0733RL"
-			(at 129.54 100.33 90)
+			(at 129.54 96.52 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9073,7 +9230,7 @@
 			(uuid "ffae3326-e935-4364-b5fa-b05c290f52f3")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "R33")
 					(unit 1)
@@ -9153,7 +9310,7 @@
 			(uuid "58bf37ef-180d-40d8-b3ee-ff7f50a818cc")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "NT3")
 					(unit 1)
@@ -9252,7 +9409,7 @@
 			(uuid "bd98e34d-3ee3-45e6-ae03-84f02c9a865c")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "Q1")
 					(unit 1)
@@ -9355,7 +9512,7 @@
 			(uuid "7f5a82b1-5698-4290-9d6a-0e5c603078a8")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "C47")
 					(unit 1)
@@ -9445,7 +9602,7 @@
 			(uuid "5e73edeb-392d-4bb7-8368-16411889c579")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "R38")
 					(unit 1)
@@ -9535,7 +9692,7 @@
 			(uuid "2c6de328-56dd-4409-8fa5-305c01b5c446")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "R36")
 					(unit 1)
@@ -9555,8 +9712,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e7753def-aaf6-412e-8eb8-bb04b9fc4939")
-		(property "Reference" "HI1"
-			(at 233.68 40.64 90)
+		(property "Reference" "TP26"
+			(at 233.045 39.3701 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9565,9 +9723,8 @@
 				)
 			)
 		)
-		(property "Value" "TestPoint"
-			(at 233.045 39.3701 90)
-			(hide yes)
+		(property "Value" "HI"
+			(at 233.68 40.64 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9614,9 +9771,9 @@
 			(uuid "8d43aa6a-188f-4815-afba-197644d9d2ae")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
-					(reference "HI1")
+					(reference "TP26")
 					(unit 1)
 				)
 			)
@@ -9715,7 +9872,7 @@
 			(uuid "6824d3b9-3345-4da4-a74d-22d01ba8679d")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "R78")
 					(unit 1)
@@ -9818,7 +9975,7 @@
 			(uuid "235a86fc-4cc7-4179-8709-2d807479b5f8")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "C40")
 					(unit 1)
@@ -9838,8 +9995,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ef146c86-06bd-4a5a-aa38-6600551eeee3")
-		(property "Reference" "TXD_LO1"
-			(at 186.69 35.56 90)
+		(property "Reference" "TP27"
+			(at 188.595 36.8299 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9848,9 +10006,8 @@
 				)
 			)
 		)
-		(property "Value" "TestPoint"
-			(at 188.595 36.8299 90)
-			(hide yes)
+		(property "Value" "TXD_LO"
+			(at 186.69 35.56 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9897,9 +10054,9 @@
 			(uuid "2203958e-152a-449d-af95-0aca3ba20e6e")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
-					(reference "TXD_LO1")
+					(reference "TP27")
 					(unit 1)
 				)
 			)
@@ -9987,7 +10144,7 @@
 			(uuid "1cfde966-15cf-46c6-a295-16ef290abb4d")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "R32")
 					(unit 1)
@@ -10087,7 +10244,7 @@
 			(uuid "4f5854b5-4458-4f5e-b188-a8e2cd697085")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
 					(reference "U5")
 					(unit 1)
@@ -10107,8 +10264,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fdefd033-0768-43cd-965d-3197ece51129")
-		(property "Reference" "TXD1"
-			(at 62.23 104.14 90)
+		(property "Reference" "TP28"
+			(at 58.4201 100.965 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10117,9 +10275,8 @@
 				)
 			)
 		)
-		(property "Value" "TestPoint"
-			(at 58.4201 100.965 90)
-			(hide yes)
+		(property "Value" "TXD_IN"
+			(at 62.23 104.14 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10166,9 +10323,9 @@
 			(uuid "b3d128c2-0490-4943-a496-0995f4c6a306")
 		)
 		(instances
-			(project "BitshokaNini_V1.2"
+			(project "BitshokaNini_V1.3"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/4cf9c075-d009-4c35-9949-adda70ae20c7"
-					(reference "TXD1")
+					(reference "TP28")
 					(unit 1)
 				)
 			)

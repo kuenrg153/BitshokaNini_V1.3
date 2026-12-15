@@ -1,11 +1,11 @@
-%TF.GenerationSoftware,KiCad,Pcbnew,10.0.0*%
-%TF.CreationDate,2026-05-08T14:42:56+03:00*%
-%TF.ProjectId,BitshokaNini_V1.2,42697473-686f-46b6-914e-696e695f5631,rev?*%
+%TF.GenerationSoftware,KiCad,Pcbnew,10.0.8*%
+%TF.CreationDate,2026-12-15T11:55:24+03:00*%
+%TF.ProjectId,BitshokaNini_V1.3,42697473-686f-46b6-914e-696e695f5631,1000*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Profile,NP*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.0.0) date 2026-05-08 14:42:56*
+G04 Created by KiCad (PCBNEW 10.0.8) date 2026-12-15 11:55:24*
 %MOMM*%
 %LPD*%
 G01*
