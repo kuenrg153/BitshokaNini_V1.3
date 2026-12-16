@@ -11852,7 +11852,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "TLV78518PDBVR"
+		(property "PARTNO" "SPX3819M5-L-1-8/TR"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
