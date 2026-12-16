@@ -51,10 +51,24 @@ This repo contains the full [KiCad](https://www.kicad.org) 10 design.
   - Minimum features are 0.16 mm track/space and 0.3 mm drill.
   - Order **ENIG** finish. The ASIC's exposed copper needs a flat surface for the heatsink pad.
   - Order stencils for both sides, from the top and bottom paste layers.
-- **Assembly:** the BOM and placement files are in `Manufacturing Files`.
-  - `BitshokaNini_V1.3.csv` is the BOM.
-  - `BitshokaNini_V1.3-all-pos.csv` is the placement file.
-  - The KF1950 is not sold on its own; it comes from Whatsminer hashboards.
+- **JLCPCB order:** everything is in `Manufacturing Files/JLCPCB`.
+  - `BitshokaNini_V1.3_Gerbers_JLCPCB.zip`: gerbers and drill files.
+  - `BitshokaNini_V1.3_BOM_JLCPCB.xls`: BOM with an LCSC part number on every line. A `.csv` copy is included.
+  - `BitshokaNini_V1.3_CPL_JLCPCB.csv`: placement file for the same parts.
+  - Assembly is two-sided. Check part rotations in JLC's placement preview.
+- **Other assemblers:** `Manufacturing Files/BitshokaNini_V1.3.csv` is the general BOM and `BitshokaNini_V1.3-all-pos.csv` the full placement file.
+
+### Hand-placed parts
+
+These parts are left off the JLCPCB BOM. Buy them separately and solder them by hand after assembly:
+
+| Part | Designators | Source |
+|---|---|---|
+| Panasonic EEF-GX0D561R, 560 µF 2 V SP-Cap | C18, C19, C20, C36, C72 | DigiKey **PCE5057CT-ND** |
+| Eaton FP0805R1-R07-R, 72 nH inductor | L1 | DigiKey **283-FP0805R1-R07-RCT-ND** |
+| 0.91" 128 × 32 SSD1306 I2C OLED module, 4-pin | J3 | AliExpress |
+| 4-pin 2.54 mm fan header, Molex 0470531000 or equivalent | J6 (bottom) | Any source |
+| KF1950 ASIC | U8 (bottom) | Salvaged from Whatsminer hashboards; not sold on its own |
 
 ## Cooling
 
@@ -75,7 +89,7 @@ The KF1950 has no exposed die, so most of its heat goes into the PCB through the
 
 - **USB-C (J5):** data only. VBUS is not connected, so the board must also be powered from the barrel jack while flashing.
 - **Tag-Connect TC2030 (J2):** alternative programming and serial access.
-- **J3:** 0.91" SSD1306 I2C OLED display.
+- **J3:** 0.91" SSD1306 I2C OLED display (hand placed, see above).
 - **J4 (BAP):** accessory port (not fitted by default).
 - **SW1 / SW2:** RESET and BOOT.
 
