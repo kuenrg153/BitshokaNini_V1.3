@@ -2417,7 +2417,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CC0603KRX7R7BB104"
+		(property "PARTNO" "CC0402KRX5R6BB105"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -3039,7 +3039,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CC0603KRX7R7BB104"
+		(property "PARTNO" "CC0402KRX5R6BB105"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -9093,7 +9093,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CL05A104KO5NNNC"
+		(property "PARTNO" "CC0603KRX7R9BB104"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9391,7 +9391,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CC1210MKX5R5BB107"
+		(property "PARTNO" "CC1206MKX5R5BB107"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10072,7 +10072,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CC0603KRX7R7BB104"
+		(property "PARTNO" "CC0402KRX5R6BB105"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -13566,7 +13566,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CC0603KRX7R7BB104"
+		(property "PARTNO" "CC0402KRX5R6BB105"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14413,7 +14413,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CC0603KRX7R7BB104"
+		(property "PARTNO" "CC0402KRX5R6BB105"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18175,7 +18175,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CC0603KRX7R7BB104"
+		(property "PARTNO" "CC0402KRX5R6BB105"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19175,7 +19175,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CC0603KRX7R7BB104"
+		(property "PARTNO" "CC0402KRX5R6BB105"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19900,7 +19900,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CC0805KPX5R6BB106"
+		(property "PARTNO" "CL10A106KP8NNNC"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20634,7 +20634,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CC0603KRX7R7BB104"
+		(property "PARTNO" "CC0402KRX5R6BB105"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25471,7 +25471,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CC0603KRX7R7BB104"
+		(property "PARTNO" "CC0402KRX5R6BB105"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -26150,7 +26150,7 @@
 				)
 			)
 		)
-		(property "PARTNO" ""
+		(property "PARTNO" "CL10A475KO8NNNC"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26596,7 +26596,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CC0805KPX5R6BB106"
+		(property "PARTNO" "CL10A106KP8NNNC"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")

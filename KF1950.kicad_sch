@@ -5166,7 +5166,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CC0603KRX7R7BB104"
+		(property "PARTNO" "CC0402KRX5R6BB105"
 			(at 35.56 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -5269,7 +5269,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CC0603KRX7R7BB104"
+		(property "PARTNO" "CC0402KRX5R6BB105"
 			(at 125.73 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -5361,7 +5361,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CC0805KPX5R6BB106"
+		(property "PARTNO" "CL10A106KP8NNNC"
 			(at 135.89 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6485,7 +6485,7 @@
 				)
 			)
 		)
-		(property "PARTNO" ""
+		(property "PARTNO" "CL10A475KO8NNNC"
 			(at 66.04 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -7017,7 +7017,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CC0805KPX5R6BB106"
+		(property "PARTNO" "CL10A106KP8NNNC"
 			(at 187.96 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -7368,7 +7368,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CC1210MKX5R5BB107"
+		(property "PARTNO" "CC1206MKX5R5BB107"
 			(at 147.32 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -9957,7 +9957,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CC0603KRX7R7BB104"
+		(property "PARTNO" "CC0402KRX5R6BB105"
 			(at 135.89 57.15 0)
 			(hide yes)
 			(show_name no)

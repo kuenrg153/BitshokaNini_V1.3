@@ -6055,7 +6055,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CC0603KRX7R7BB104"
+		(property "PARTNO" "CC0402KRX5R6BB105"
 			(at 35.56 86.995 0)
 			(hide yes)
 			(show_name no)
@@ -8126,7 +8126,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "PARTNO" "CC0603KRX7R7BB104"
+		(property "PARTNO" "CC0402KRX5R6BB105"
 			(at 68.58 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -9096,7 +9096,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "PARTNO" "CC0603KRX7R7BB104"
+		(property "PARTNO" "CC0402KRX5R6BB105"
 			(at 31.75 35.56 0)
 			(hide yes)
 			(show_name no)
