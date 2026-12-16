@@ -7903,7 +7903,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CC0805KRX7R9BB472"
+		(property "PARTNO" "CC0603KRX7R9BB472"
 			(at 74.93 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -8006,7 +8006,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CC0805KRX7R9BB222"
+		(property "PARTNO" "CC0402KRX7R9BB222"
 			(at 96.52 36.83 0)
 			(hide yes)
 			(show_name no)

@@ -1333,7 +1333,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CC0805KRX7R9BB222"
+		(property "PARTNO" "CC0402KRX7R9BB222"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6923,7 +6923,7 @@
 				)
 			)
 		)
-		(property "PARTNO" "CC0805KRX7R9BB472"
+		(property "PARTNO" "CC0603KRX7R9BB472"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
